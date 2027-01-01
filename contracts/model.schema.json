@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSKM W0 draft model contract; manufactured preview only",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "beam_model_snapshot"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "units": {
+      "const": "SI"
+    },
+    "frame": {
+      "const": "RH_Z_UP"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "xyz_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "id",
+          "xyz_m"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "E_Pa": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "G_Pa": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "rho_kg_m3": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "E_Pa",
+          "G_Pa",
+          "rho_kg_m3",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "kind": {
+            "const": "property_only"
+          },
+          "A_m2": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "Iy_m4": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "Iz_m4": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "J_m4": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "polar_area_m4": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "A_m2",
+          "Iy_m4",
+          "Iz_m4",
+          "J_m4",
+          "polar_area_m4",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "i": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "j": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "section_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "material_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "local_y_hint_global": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "subdivisions": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "formulation": {
+            "const": "elastic_EB_candidate"
+          }
+        },
+        "required": [
+          "id",
+          "i",
+          "j",
+          "section_id",
+          "material_id",
+          "local_y_hint_global",
+          "subdivisions",
+          "formulation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "supports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "fixed_dofs": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "ux",
+                "uy",
+                "uz",
+                "rx",
+                "ry",
+                "rz"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "node_id",
+          "fixed_dofs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nodal_loads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "node_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "force_N": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "moment_Nm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "frame": {
+            "const": "global"
+          },
+          "nature": {
+            "const": "constant_preview"
+          }
+        },
+        "required": [
+          "id",
+          "node_id",
+          "force_N",
+          "moment_Nm",
+          "frame",
+          "nature"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "dry",
+            "still_water_datum_display_only"
+          ]
+        },
+        "water_level_m": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "physics_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "kind",
+        "water_level_m",
+        "physics_enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "model_id",
+    "revision",
+    "units",
+    "frame",
+    "title",
+    "nodes",
+    "materials",
+    "sections",
+    "members",
+    "supports",
+    "nodal_loads",
+    "environment"
+  ],
+  "additionalProperties": false
+}

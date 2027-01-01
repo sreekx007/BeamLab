@@ -1,0 +1,100 @@
+{
+  "schema_version": "0.1",
+  "kind": "beam_model_snapshot",
+  "model_id": "demo-beam",
+  "revision": 1,
+  "units": "SI",
+  "frame": "RH_Z_UP",
+  "title": "Manufactured non-axis-aligned beam",
+  "nodes": [
+    {
+      "id": "A",
+      "xyz_m": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "B",
+      "xyz_m": [
+        4,
+        6,
+        0
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "steel-demo",
+      "E_Pa": 210000000000,
+      "G_Pa": 80769230769.23077,
+      "rho_kg_m3": 7850,
+      "source": "synthetic placeholder, not design data"
+    }
+  ],
+  "sections": [
+    {
+      "id": "props-demo",
+      "kind": "property_only",
+      "A_m2": 0.01,
+      "Iy_m4": 1e-05,
+      "Iz_m4": 2e-05,
+      "J_m4": 1.5e-05,
+      "polar_area_m4": 3e-05,
+      "source": "manufactured explicit properties; not derived from any physical geometry"
+    }
+  ],
+  "members": [
+    {
+      "id": "M1",
+      "i": "A",
+      "j": "B",
+      "section_id": "props-demo",
+      "material_id": "steel-demo",
+      "local_y_hint_global": [
+        0,
+        0,
+        1
+      ],
+      "subdivisions": 2,
+      "formulation": "elastic_EB_candidate"
+    }
+  ],
+  "supports": [
+    {
+      "node_id": "A",
+      "fixed_dofs": [
+        "ux",
+        "uy",
+        "uz",
+        "rx",
+        "ry",
+        "rz"
+      ]
+    }
+  ],
+  "nodal_loads": [
+    {
+      "id": "P1",
+      "node_id": "B",
+      "force_N": [
+        0,
+        0,
+        -1000
+      ],
+      "moment_Nm": [
+        0,
+        0,
+        0
+      ],
+      "frame": "global",
+      "nature": "constant_preview"
+    }
+  ],
+  "environment": {
+    "kind": "dry",
+    "water_level_m": null,
+    "physics_enabled": false
+  }
+}

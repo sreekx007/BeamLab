@@ -1,0 +1,184 @@
+{
+  "schema_version": "0.1",
+  "kind": "beam_result_history",
+  "model_sha256": "7e7706a1592e8027679ddc4c89637f18e04186102d0d631af70ffbaa897a42b5",
+  "mesh_sha256": "a4a575ba4a8779707d5ef4197b9b1d3c54a3f8d722b8fe020ef1ab505a844dea",
+  "run_id": "fixture-replay-1",
+  "producer": {
+    "kind": "manufactured_fixture",
+    "version": "0.1",
+    "description": "Prescribed nonphysical sample values for playback and mapping only; no solver or physical validation."
+  },
+  "status": "manufactured_not_solver_result",
+  "fields": [
+    {
+      "id": "u",
+      "location": "mesh_node",
+      "components": 3,
+      "unit": "m",
+      "frame": "global"
+    },
+    {
+      "id": "marker",
+      "location": "mesh_node",
+      "components": 1,
+      "unit": "1",
+      "frame": "scalar"
+    }
+  ],
+  "frames": [
+    {
+      "time_s": 0,
+      "values": [
+        {
+          "field_id": "u",
+          "samples": [
+            {
+              "node_id": "N-B",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "node_id": "N-A",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "node_id": "N-M",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "field_id": "marker",
+          "samples": [
+            {
+              "node_id": "N-B",
+              "value": 0
+            },
+            {
+              "node_id": "N-A",
+              "value": 1
+            },
+            {
+              "node_id": "N-M",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time_s": 0.2,
+      "values": [
+        {
+          "field_id": "u",
+          "samples": [
+            {
+              "node_id": "N-B",
+              "value": [
+                0,
+                0,
+                0.12
+              ]
+            },
+            {
+              "node_id": "N-A",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "node_id": "N-M",
+              "value": [
+                0,
+                0,
+                0.03
+              ]
+            }
+          ]
+        },
+        {
+          "field_id": "marker",
+          "samples": [
+            {
+              "node_id": "N-B",
+              "value": 9
+            },
+            {
+              "node_id": "N-A",
+              "value": 1
+            },
+            {
+              "node_id": "N-M",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time_s": 0.7,
+      "values": [
+        {
+          "field_id": "u",
+          "samples": [
+            {
+              "node_id": "N-B",
+              "value": [
+                0,
+                0,
+                -0.04
+              ]
+            },
+            {
+              "node_id": "N-A",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "node_id": "N-M",
+              "value": [
+                0,
+                0,
+                -0.01
+              ]
+            }
+          ]
+        },
+        {
+          "field_id": "marker",
+          "samples": [
+            {
+              "node_id": "N-B",
+              "value": 3
+            },
+            {
+              "node_id": "N-A",
+              "value": 1
+            },
+            {
+              "node_id": "N-M",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "kind": "beam_mesh_snapshot",
+  "mesh_id": "demo-mesh",
+  "model_sha256": "7e7706a1592e8027679ddc4c89637f18e04186102d0d631af70ffbaa897a42b5",
+  "nodes": [
+    {
+      "id": "N-A",
+      "xyz_m": [
+        1,
+        2,
+        0
+      ],
+      "model_node_id": "A"
+    },
+    {
+      "id": "N-M",
+      "xyz_m": [
+        2.5,
+        4,
+        0
+      ],
+      "model_node_id": null
+    },
+    {
+      "id": "N-B",
+      "xyz_m": [
+        4,
+        6,
+        0
+      ],
+      "model_node_id": "B"
+    }
+  ],
+  "elements": [
+    {
+      "id": "E1",
+      "member_id": "M1",
+      "i": "N-A",
+      "j": "N-M",
+      "s0_m": 0,
+      "s1_m": 2.5
+    },
+    {
+      "id": "E2",
+      "member_id": "M1",
+      "i": "N-M",
+      "j": "N-B",
+      "s0_m": 2.5,
+      "s1_m": 5
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+// Runs actual viewport and plot drawing in Canvas2D, with mocked DOM and no browser.
+// This is developer-only canvas smoke evidence, not native browser UI acceptance.
+const {createCanvas}=require('@napi-rs/canvas'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const dir=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(dir,p),'utf8');
+let els=new Map;
+function el(id=''){if(els.has(id))return els.get(id);let raw=id==='scene'?createCanvas(850,540):id==='plot'?createCanvas(520,135):null;
+ let e={id,textContent:'',innerHTML:'',value:id==='deformScale'?'1':id==='speed'?'1':'0',checked:['showAxes','showLabels','reference'].includes(id),disabled:false,hidden:false,className:'',children:[],classList:{toggle(){}},append(x){this.children.push(x)},replaceChildren(){this.children=[]},getBoundingClientRect(){return {width:id==='scene'?850:520,height:id==='scene'?540:135,left:0,top:0}},getContext(...args){return raw.getContext(...args)},raw};
+ if(raw)Object.defineProperties(e,{width:{get:()=>raw.width,set:v=>raw.width=v},height:{get:()=>raw.height,set:v=>raw.height=v}});
+ if(id)els.set(id,e);return e}
+let ctx=vm.createContext({console,TextEncoder,TextDecoder,crypto,structuredClone,performance,devicePixelRatio:1,ResizeObserver:class{observe(){}},document:{getElementById:el,createElement:()=>el(),querySelectorAll:()=>[]},cancelAnimationFrame(){},requestAnimationFrame(){return 1},setTimeout,clearTimeout});
+let data='const CONTRACTS='+JSON.stringify(Object.fromEntries(['model','mesh','result'].map(k=>[k,JSON.parse(read('contracts/'+k+'.schema.json'))])))+';const FIXTURE='+JSON.stringify(Object.fromEntries(['model','mesh','history'].map(k=>[k,read('fixtures/'+k+'.json')])))+';';
+vm.runInContext(data+read('src/core.js')+read('src/app.js'),ctx);
+(async()=>{for(let i=0;i<30&&!el('notice').textContent.includes('loaded');i++)await new Promise(r=>setTimeout(r,20));assert.match(el('notice').textContent,/loaded/);assert.match(el('inspector').innerHTML,/Local reference x/);fs.writeFileSync(path.join(dir,'evidence/canvas_model.png'),el('scene').raw.toBuffer('image/png'));vm.runInContext("setMode('replay'); setFrame(1); $('deformScale').value='5'; inspect();draw();drawPlot()",ctx);assert.match(el('inspector').innerHTML,/4, 6, 0.6/);assert.match(el('inspector').innerHTML,/0, 0, 0.12/);fs.writeFileSync(path.join(dir,'evidence/canvas_replay.png'),el('scene').raw.toBuffer('image/png'));fs.writeFileSync(path.join(dir,'evidence/canvas_plot.png'),el('plot').raw.toBuffer('image/png'));console.log('PASS actual Canvas2D model/replay/plot draw path with mocked DOM; no native browser interaction or layout tested.');})().catch(e=>{console.error(e);process.exitCode=1});

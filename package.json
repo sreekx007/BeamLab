@@ -1,0 +1,14 @@
+{
+  "name": "beamlab",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/native.test.js",
+    "test:browser": "node tests/browser.test.js",
+    "test:render": "node tests/render_harness.js"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
