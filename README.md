@@ -5,7 +5,7 @@ Browser-first general 3D beam modelling and visualization research application. 
 This repository contains original application code and synthetic examples only. No client/project data, private knowledge records, or third-party reference documents.
 
 ## Current scope
-W0/W1: editable straight-member model, reference geometry/axes, mesh export, manufactured result replay and exact sample inspection. W2.1: independent local 12-DOF linear elastic Euler–Bernoulli element stiffness and end-action kernel; not connected to the browser or assembled into a static solver. No real stress results or marine loading yet.
+W0/W1: editable straight-member model, reference geometry/axes, mesh export, manufactured result replay and exact sample inspection. W2.1/W2.2: independent local 12-DOF linear elastic Euler–Bernoulli element stiffness and fixed-reference local/global transformation; not connected to the browser or assembled into a static solver. No real stress results or marine loading yet.
 
 ## Run
 Open `index.html` in a modern browser or serve the repository locally with `python -m http.server 8000`. GitHub Pages can serve the same static entry point once configured.
@@ -14,5 +14,7 @@ Open `index.html` in a modern browser or serve the repository locally with `pyth
 The headless contract/geometry core is separate from the editor and renderer. Run `python build.py` to regenerate the entry point; `node --test tests/native.test.js` for native adapter tests. Browser test requires Playwright and Chromium. Rendering smoke test requires @napi-rs/canvas. No engineering qualification is claimed.
 
 Run `node --test tests/elastic-element.test.js` for the W2.1 element gate (independent energy, all-entry quadrature, rigid modes, signs and input rejection). The synthetic fixture and proposed thresholds are in `fixtures/w21-element.json`. These checks are numerical verification for the specified cases, not engineering certification.
+
+Run `node --test tests/frame-transform.test.js tests/elastic-element.test.js` for W2.2 and W2.1 regressions. W2.2 checks arbitrary orientation, all four transform blocks, global stiffness, work/energy, rigid kinematics, endpoint reversal and failure guards against a frozen synthetic plan. The assembled rotated-cantilever test remains pending.
 
 Roadmap: independent local linear beam mathematics → assembly → linear dynamics → finite rotations/nonlinear dynamics → contact/cables → marine environment → full-line research benchmarks.

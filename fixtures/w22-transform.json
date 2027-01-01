@@ -1,0 +1,188 @@
+{
+  "test_id": "DB-LIN-TRANSFORM",
+  "revision": 1,
+  "source_plan_sha256": "cf875b8954907e0611fe8ab5b2c1ee87bb8f7c4acf761961c93e6ee37cb2fb04",
+  "inputs": [
+    {
+      "quantity": "beam property set",
+      "value": {
+        "L_m": 4.0,
+        "E_Pa": 200000000000.0,
+        "G_Pa": 80000000000.0,
+        "A_m2": 0.01,
+        "Iy_m4": 1e-05,
+        "Iz_m4": 2e-05,
+        "J_m4": 1.5e-05
+      },
+      "unit": "SI field names"
+    },
+    {
+      "quantity": "spatial axis fixture",
+      "value": {
+        "A_m": [
+          1,
+          -2,
+          3
+        ],
+        "axis_x_numerator": [
+          1,
+          8,
+          -4
+        ],
+        "axis_y_numerator": [
+          8,
+          1,
+          4
+        ],
+        "axis_z_numerator": [
+          4,
+          -4,
+          -7
+        ],
+        "denominator": 9,
+        "y_hint_x_fraction": 0.5,
+        "y_hint_scale": 3
+      },
+      "unit": "SI and dimensionless field names"
+    },
+    {
+      "quantity": "planar oracle fixture",
+      "value": {
+        "A_m": [
+          0,
+          0,
+          0
+        ],
+        "B_m": [
+          2.4,
+          3.2,
+          0
+        ],
+        "y_hint": [
+          0,
+          0,
+          1
+        ]
+      },
+      "unit": "SI and dimensionless field names"
+    },
+    {
+      "quantity": "local dof probe",
+      "value": [
+        0.001,
+        -0.004,
+        0.003,
+        0.002,
+        -0.001,
+        0.004,
+        -0.003,
+        0.007,
+        -0.002,
+        0.005,
+        0.006,
+        -0.003
+      ],
+      "unit": "m and rad by DOF"
+    },
+    {
+      "quantity": "local action probe",
+      "value": [
+        1100,
+        -250,
+        170,
+        400,
+        -320,
+        800,
+        -500,
+        300,
+        -260,
+        210,
+        700,
+        -100
+      ],
+      "unit": "N and Nm by DOF"
+    },
+    {
+      "quantity": "pure axial displacement",
+      "value": 0.0001,
+      "unit": "m"
+    },
+    {
+      "quantity": "pure twist",
+      "value": 0.001,
+      "unit": "rad"
+    }
+  ],
+  "acceptance": [
+    {
+      "metric": "axis_component_abs_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Exact rational axes; double precision."
+    },
+    {
+      "metric": "orthogonality_det_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Orthonormal basis and determinant +1."
+    },
+    {
+      "metric": "vector_roundtrip_scaled_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Each conjugate vector block normalized by max magnitude."
+    },
+    {
+      "metric": "scaled_matrix_congruence_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Translation scale L and rotation scale 1; normalized by max absolute scaled entry."
+    },
+    {
+      "metric": "relative_energy_work_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Nonzero independent probe energies and work."
+    },
+    {
+      "metric": "scaled_global_rigid_residual",
+      "operator": "le",
+      "limit": 1e-10,
+      "unit": "1",
+      "rationale": "Six global rigid mode kinematic probes with scaled stiffness."
+    },
+    {
+      "metric": "scaled_reversal_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Same straight member and y hint, swap endpoints and permute blocks."
+    },
+    {
+      "metric": "axial_force_abs_error",
+      "operator": "le",
+      "limit": 1e-05,
+      "unit": "N",
+      "rationale": "Hand axial projected end force."
+    },
+    {
+      "metric": "torsion_moment_abs_error",
+      "operator": "le",
+      "limit": 1e-05,
+      "unit": "Nm",
+      "rationale": "Hand axial spin torque projection."
+    },
+    {
+      "metric": "invalid_cases_rejected",
+      "operator": "eq",
+      "limit": 6,
+      "unit": "1",
+      "rationale": "Coincident, parallel, zero, nonfinite and wrong-shaped inputs plus invalid transformation length."
+    }
+  ]
+}
