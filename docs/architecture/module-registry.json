@@ -1,0 +1,440 @@
+{
+  "schema_version": "0.1",
+  "architecture_id": "E2.4.A",
+  "status": "adopted_for_development_planning",
+  "baseline": {
+    "repository": "sreekx007/BeamLab",
+    "commit": "892ece56b2ef06a2476adde93701a1a304ecb8ec",
+    "scope": "W2.4 candidate; no physical result UI"
+  },
+  "dependency_convention": "consumer imports/uses provider public contract; target graph only, not existing source import graph",
+  "layers": [
+    {
+      "id": "L1",
+      "name": "Application and presentation"
+    },
+    {
+      "id": "L2",
+      "name": "Engineering definition"
+    },
+    {
+      "id": "L3",
+      "name": "Analysis modelling"
+    },
+    {
+      "id": "L4",
+      "name": "Physics"
+    },
+    {
+      "id": "L5",
+      "name": "Numerical solution"
+    },
+    {
+      "id": "L6",
+      "name": "Simulation orchestration"
+    },
+    {
+      "id": "L7",
+      "name": "Results and post-processing"
+    },
+    {
+      "id": "L8",
+      "name": "Engineering verification"
+    },
+    {
+      "id": "X",
+      "name": "Cross-cutting contracts and infrastructure"
+    }
+  ],
+  "modules": [
+    {
+      "id": "contracts",
+      "layer": "X",
+      "depends_on": [],
+      "observed_paths": [
+        "contracts/model.schema.json",
+        "contracts/mesh.schema.json",
+        "contracts/result.schema.json"
+      ],
+      "state": "partial",
+      "responsibility": "Versioned portable schemas; stable identifiers, SI, frame and capability metadata",
+      "next_gate": "W0/W2.6",
+      "target_path": "src/contracts/"
+    },
+    {
+      "id": "identity-units",
+      "layer": "X",
+      "depends_on": [
+        "contracts"
+      ],
+      "observed_paths": [
+        "src/core.js"
+      ],
+      "state": "partial",
+      "responsibility": "Strict parsing, fingerprints, units/frames and revision identity; no physics",
+      "next_gate": "W2.6",
+      "target_path": "src/shared/"
+    },
+    {
+      "id": "engineering-model",
+      "layer": "L2",
+      "depends_on": [
+        "contracts",
+        "identity-units"
+      ],
+      "observed_paths": [
+        "src/core.js",
+        "src/app.js"
+      ],
+      "state": "partial",
+      "responsibility": "Physical or idealized engineering definition; model revision, materials and sections; no analysis state",
+      "next_gate": "W2.6",
+      "target_path": "src/engineering/"
+    },
+    {
+      "id": "analysis-model",
+      "layer": "L3",
+      "depends_on": [
+        "contracts",
+        "identity-units",
+        "engineering-model"
+      ],
+      "observed_paths": [
+        "src/core.js",
+        "src/static-assembly.js"
+      ],
+      "state": "partial",
+      "responsibility": "Immutable analysis snapshot, mesh and member/station mapping, DOF map and constraint declarations",
+      "next_gate": "W2.6/W3",
+      "target_path": "src/model/"
+    },
+    {
+      "id": "kinematics",
+      "layer": "L4",
+      "depends_on": [
+        "contracts"
+      ],
+      "observed_paths": [
+        "src/frame-transform.js"
+      ],
+      "state": "partial",
+      "responsibility": "Reference element frames and motion transforms; future finite rotation conventions",
+      "next_gate": "W4",
+      "target_path": "src/physics/kinematics/"
+    },
+    {
+      "id": "material",
+      "layer": "L4",
+      "depends_on": [
+        "contracts"
+      ],
+      "observed_paths": [],
+      "state": "planned",
+      "responsibility": "Constitutive laws and per-point history; no assembly or integrator",
+      "next_gate": "W4+",
+      "target_path": "src/physics/material/"
+    },
+    {
+      "id": "beam",
+      "layer": "L4",
+      "depends_on": [
+        "contracts",
+        "kinematics",
+        "material"
+      ],
+      "observed_paths": [
+        "src/elastic-element.js",
+        "src/frame-transform.js"
+      ],
+      "state": "partial",
+      "responsibility": "Local element contributions and DOF convention; future nonlinear formulation",
+      "next_gate": "W3/W4",
+      "target_path": "src/physics/beam/"
+    },
+    {
+      "id": "cable",
+      "layer": "L4",
+      "depends_on": [
+        "contracts",
+        "kinematics"
+      ],
+      "observed_paths": [],
+      "state": "planned",
+      "responsibility": "Explicit cable/tension-only formulation with no artificial bending stiffness",
+      "next_gate": "W6",
+      "target_path": "src/physics/cable/"
+    },
+    {
+      "id": "rigid-joint",
+      "layer": "L4",
+      "depends_on": [
+        "contracts",
+        "kinematics"
+      ],
+      "observed_paths": [],
+      "state": "planned",
+      "responsibility": "Rigid-body inertia, joint kinematics, springs and dampers",
+      "next_gate": "W5+",
+      "target_path": "src/physics/interactions/"
+    },
+    {
+      "id": "environment",
+      "layer": "L4",
+      "depends_on": [
+        "contracts"
+      ],
+      "observed_paths": [],
+      "state": "planned",
+      "responsibility": "Queryable wave, current, water surface, seabed geometry and prescribed motion fields",
+      "next_gate": "W7",
+      "target_path": "src/physics/environment/"
+    },
+    {
+      "id": "marine-loads",
+      "layer": "L4",
+      "depends_on": [
+        "contracts",
+        "environment",
+        "kinematics"
+      ],
+      "observed_paths": [],
+      "state": "planned",
+      "responsibility": "Gravity, buoyancy, drag and inertia contributions; effect ownership explicit",
+      "next_gate": "W7",
+      "target_path": "src/physics/marine/"
+    },
+    {
+      "id": "contact",
+      "layer": "L4",
+      "depends_on": [
+        "contracts",
+        "environment",
+        "kinematics"
+      ],
+      "observed_paths": [],
+      "state": "planned",
+      "responsibility": "Unilateral gap, normal/friction action and trial/committed contact state",
+      "next_gate": "W6/W7",
+      "target_path": "src/physics/contact/"
+    },
+    {
+      "id": "equation-system",
+      "layer": "L5",
+      "depends_on": [
+        "contracts",
+        "analysis-model"
+      ],
+      "observed_paths": [
+        "src/static-assembly.js"
+      ],
+      "state": "partial",
+      "responsibility": "Assembly and equation mapping, declared contributors supplied by caller; no direct viewer dependency",
+      "next_gate": "W3",
+      "target_path": "src/numerics/assembly/"
+    },
+    {
+      "id": "linear-algebra",
+      "layer": "L5",
+      "depends_on": [
+        "contracts"
+      ],
+      "observed_paths": [
+        "src/static-solver.js"
+      ],
+      "state": "partial",
+      "responsibility": "Matrix class checks and factorization/solve with status; dense reference first",
+      "next_gate": "W3",
+      "target_path": "src/numerics/linalg/"
+    },
+    {
+      "id": "solution-strategy",
+      "layer": "L5",
+      "depends_on": [
+        "contracts",
+        "equation-system",
+        "linear-algebra"
+      ],
+      "observed_paths": [
+        "src/static-solver.js"
+      ],
+      "state": "partial",
+      "responsibility": "Linear/nonlinear solution and integration acceptance; trial update and residual checks",
+      "next_gate": "W3/W4/W5",
+      "target_path": "src/numerics/strategies/"
+    },
+    {
+      "id": "state-store",
+      "layer": "L5",
+      "depends_on": [
+        "contracts",
+        "identity-units"
+      ],
+      "observed_paths": [],
+      "state": "planned",
+      "responsibility": "Per-run accepted/trial states, commit/restore, restart compatibility",
+      "next_gate": "W3/W4",
+      "target_path": "src/numerics/state/"
+    },
+    {
+      "id": "orchestrator",
+      "layer": "L6",
+      "depends_on": [
+        "contracts",
+        "analysis-model",
+        "beam",
+        "cable",
+        "rigid-joint",
+        "marine-loads",
+        "contact",
+        "solution-strategy",
+        "state-store",
+        "environment",
+        "result-recovery",
+        "result-store"
+      ],
+      "observed_paths": [
+        "src/static-solver.js"
+      ],
+      "state": "partial",
+      "responsibility": "Composition root, capability negotiation, run scheduling and study cases; owns coupled execution",
+      "next_gate": "W2.6/W3",
+      "target_path": "src/run/"
+    },
+    {
+      "id": "result-recovery",
+      "layer": "L7",
+      "depends_on": [
+        "contracts",
+        "analysis-model",
+        "kinematics",
+        "beam"
+      ],
+      "observed_paths": [
+        "src/static-solver.js"
+      ],
+      "state": "partial",
+      "responsibility": "Accepted-displacement/reaction/section result recovery; local section versus end-action conventions",
+      "next_gate": "W2.5",
+      "target_path": "src/results/recovery/"
+    },
+    {
+      "id": "result-store",
+      "layer": "L7",
+      "depends_on": [
+        "contracts",
+        "identity-units"
+      ],
+      "observed_paths": [
+        "src/core.js",
+        "contracts/result.schema.json"
+      ],
+      "state": "partial",
+      "responsibility": "Immutable result metadata/history, axes, station/time index; distinguish manufactured and physical",
+      "next_gate": "W2.6",
+      "target_path": "src/results/store/"
+    },
+    {
+      "id": "verification",
+      "layer": "L8",
+      "depends_on": [
+        "contracts",
+        "result-store",
+        "result-recovery"
+      ],
+      "observed_paths": [
+        "tests/elastic-element.test.js",
+        "tests/frame-transform.test.js",
+        "tests/static-assembly.test.js",
+        "tests/static-solver.test.js"
+      ],
+      "state": "partial",
+      "responsibility": "Independent benchmark comparison and engineering criteria; no numerical solver used as own oracle",
+      "next_gate": "W2.5+",
+      "target_path": "src/verification/"
+    },
+    {
+      "id": "editor",
+      "layer": "L1",
+      "depends_on": [
+        "contracts",
+        "engineering-model",
+        "analysis-model",
+        "orchestrator"
+      ],
+      "observed_paths": [
+        "src/app.js",
+        "src/shell.html"
+      ],
+      "state": "partial",
+      "responsibility": "Editable state, validate and submit run request, stale results flag",
+      "next_gate": "W2.6",
+      "target_path": "src/ui/editor/"
+    },
+    {
+      "id": "viewer",
+      "layer": "L1",
+      "depends_on": [
+        "contracts",
+        "result-store",
+        "engineering-model"
+      ],
+      "observed_paths": [
+        "src/app.js",
+        "src/core.js",
+        "src/shell.html"
+      ],
+      "state": "partial",
+      "responsibility": "Read-only reference geometry, exact accepted samples, playback, plots; no solver invocation",
+      "next_gate": "W2.6/W3",
+      "target_path": "src/ui/viewer/"
+    },
+    {
+      "id": "external-adapter",
+      "layer": "L6",
+      "depends_on": [
+        "contracts",
+        "analysis-model"
+      ],
+      "observed_paths": [],
+      "state": "planned",
+      "responsibility": "Versioned solver/CFD exchange, semantics, units/frames, ownership and unsupported capability handling",
+      "next_gate": "W7+",
+      "target_path": "src/adapters/"
+    }
+  ],
+  "observed_imports": [
+    [
+      "static-assembly",
+      "core"
+    ],
+    [
+      "static-assembly",
+      "frame-transform"
+    ],
+    [
+      "static-solver",
+      "core"
+    ],
+    [
+      "static-solver",
+      "frame-transform"
+    ],
+    [
+      "static-solver",
+      "static-assembly"
+    ],
+    [
+      "frame-transform",
+      "elastic-element"
+    ],
+    [
+      "app",
+      "core"
+    ],
+    [
+      "frame-transform",
+      "core"
+    ]
+  ],
+  "planned_not_implemented": "Target paths, interfaces and dependencies are planning only; no files relocated."
+}

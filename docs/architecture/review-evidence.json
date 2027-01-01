@@ -1,0 +1,14 @@
+{
+  "architecture_id": "E2.4.A",
+  "baseline": "892ece56b2ef06a2476adde93701a1a304ecb8ec",
+  "checks": {
+    "unique_module_ids": true,
+    "all_dependency_ids_resolved": true,
+    "target_dependency_graph_acyclic": true,
+    "observed_path_existence": true
+  },
+  "module_count": 23,
+  "target_edge_count": 60,
+  "observed_path_count": 14,
+  "qualification": "Documentation manifest checks only. No numerical test executed; no code modified."
+}

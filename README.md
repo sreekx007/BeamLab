@@ -10,6 +10,9 @@ W0/W1: editable straight-member model, reference geometry/axes, mesh export, man
 ## Run
 Open `index.html` in a modern browser or serve the repository locally with `python -m http.server 8000`. GitHub Pages can serve the same static entry point once configured.
 
+## System architecture
+The [system architecture v0.1](docs/architecture/README.md) and [module registry](docs/architecture/module-registry.json) define target boundaries, dependencies, and incremental migration from W2.4. Planning only; no code refactoring or engineering qualification implied.
+
 ## Development
 The headless contract/geometry core is separate from the editor and renderer. Run `python build.py` to regenerate the entry point; `node --test tests/native.test.js` for native adapter tests. Browser test requires Playwright and Chromium. Rendering smoke test requires @napi-rs/canvas. No engineering qualification is claimed.
 
