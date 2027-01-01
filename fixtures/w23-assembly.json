@@ -1,0 +1,320 @@
+{
+  "test_id": "DB-LIN-ASSEMBLY",
+  "revision": 1,
+  "source_plan_sha256": "b146db95b46143c53de7f548f65a1fedf5811f10421e7cf799f3a37f087958cd",
+  "inputs": [
+    {
+      "quantity": "model snapshot",
+      "value": {
+        "schema_version": "0.1",
+        "kind": "beam_model_snapshot",
+        "model_id": "w23-elbow-frame",
+        "revision": 1,
+        "units": "SI",
+        "frame": "RH_Z_UP",
+        "title": "Synthetic perpendicular unequal-member assembly",
+        "nodes": [
+          {
+            "id": "A",
+            "xyz_m": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "xyz_m": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "C",
+            "xyz_m": [
+              2,
+              3,
+              0
+            ]
+          }
+        ],
+        "materials": [
+          {
+            "id": "mat",
+            "E_Pa": 200000000000.0,
+            "G_Pa": 80000000000.0,
+            "rho_kg_m3": 7850,
+            "source": "synthetic"
+          }
+        ],
+        "sections": [
+          {
+            "id": "s1",
+            "kind": "property_only",
+            "A_m2": 0.01,
+            "Iy_m4": 1e-05,
+            "Iz_m4": 2e-05,
+            "J_m4": 1.5e-05,
+            "polar_area_m4": 3e-05,
+            "source": "synthetic"
+          },
+          {
+            "id": "s2",
+            "kind": "property_only",
+            "A_m2": 0.02,
+            "Iy_m4": 3e-05,
+            "Iz_m4": 1e-05,
+            "J_m4": 2e-05,
+            "polar_area_m4": 4e-05,
+            "source": "synthetic"
+          }
+        ],
+        "members": [
+          {
+            "id": "AB",
+            "i": "A",
+            "j": "B",
+            "section_id": "s1",
+            "material_id": "mat",
+            "local_y_hint_global": [
+              0,
+              1,
+              0
+            ],
+            "subdivisions": 1,
+            "formulation": "elastic_EB_candidate"
+          },
+          {
+            "id": "BC",
+            "i": "B",
+            "j": "C",
+            "section_id": "s2",
+            "material_id": "mat",
+            "local_y_hint_global": [
+              0,
+              0,
+              1
+            ],
+            "subdivisions": 1,
+            "formulation": "elastic_EB_candidate"
+          }
+        ],
+        "supports": [
+          {
+            "node_id": "A",
+            "fixed_dofs": [
+              "ux",
+              "uy",
+              "uz",
+              "rx",
+              "ry",
+              "rz"
+            ]
+          },
+          {
+            "node_id": "C",
+            "fixed_dofs": [
+              "uy",
+              "rz"
+            ]
+          }
+        ],
+        "nodal_loads": [
+          {
+            "id": "P1",
+            "node_id": "B",
+            "force_N": [
+              10,
+              20,
+              30
+            ],
+            "moment_Nm": [
+              40,
+              50,
+              60
+            ],
+            "frame": "global",
+            "nature": "constant_preview"
+          },
+          {
+            "id": "P2",
+            "node_id": "B",
+            "force_N": [
+              -1,
+              2,
+              -3
+            ],
+            "moment_Nm": [
+              4,
+              -5,
+              6
+            ],
+            "frame": "global",
+            "nature": "constant_preview"
+          },
+          {
+            "id": "P3",
+            "node_id": "A",
+            "force_N": [
+              100,
+              0,
+              0
+            ],
+            "moment_Nm": [
+              0,
+              200,
+              0
+            ],
+            "frame": "global",
+            "nature": "constant_preview"
+          },
+          {
+            "id": "P4",
+            "node_id": "C",
+            "force_N": [
+              0,
+              300,
+              400
+            ],
+            "moment_Nm": [
+              500,
+              0,
+              600
+            ],
+            "frame": "global",
+            "nature": "constant_preview"
+          }
+        ],
+        "environment": {
+          "kind": "dry",
+          "water_level_m": null,
+          "physics_enabled": false
+        }
+      },
+      "unit": "SI field names"
+    },
+    {
+      "quantity": "coarse and refined member subdivisions",
+      "value": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "unit": "1"
+    },
+    {
+      "quantity": "load interpretation",
+      "value": "constant_preview_as_dead_global_for_candidate",
+      "unit": "1"
+    },
+    {
+      "quantity": "translation scaling length",
+      "value": 3,
+      "unit": "m"
+    },
+    {
+      "quantity": "global displacement/rotation probe factors",
+      "value": [
+        0.001,
+        -0.002,
+        0.003,
+        -0.004,
+        0.005,
+        -0.006
+      ],
+      "unit": "m and rad by DOF"
+    },
+    {
+      "quantity": "expected fault cases",
+      "value": [
+        "stale model/mesh fingerprint",
+        "duplicate mesh ID",
+        "wrong endpoint binding",
+        "orphan model node",
+        "nonzero prescribed movement",
+        "water datum",
+        "missing explicit load interpretation",
+        "dense DOF budget exceeded"
+      ],
+      "unit": "1"
+    }
+  ],
+  "acceptance": [
+    {
+      "metric": "max_scaled_matrix_entry_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Independent signed axes and strain-displacement quadrature on whole frame; scale translations by 3 m and rotations by 1 rad."
+    },
+    {
+      "metric": "scaled_symmetry_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Full assembled matrix must remain symmetric."
+    },
+    {
+      "metric": "max_relative_energy_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Assembled energy equals independent sum of elemental strain energies."
+    },
+    {
+      "metric": "max_scaled_global_rigid_residual",
+      "operator": "le",
+      "limit": 1e-10,
+      "unit": "1",
+      "rationale": "Six rigid kinematic probes per connected component before constraints."
+    },
+    {
+      "metric": "load_force_abs_error",
+      "operator": "le",
+      "limit": 1e-10,
+      "unit": "N",
+      "rationale": "Explicit sums at A, B, C and zero internal mesh nodes."
+    },
+    {
+      "metric": "load_moment_abs_error",
+      "operator": "le",
+      "limit": 1e-10,
+      "unit": "Nm",
+      "rationale": "Explicit sums at A, B, C and zero internal mesh nodes."
+    },
+    {
+      "metric": "mapping_partition_mismatch_count",
+      "operator": "eq",
+      "limit": 0,
+      "unit": "1",
+      "rationale": "Exact expected ID/index, element gather and fixed/free partition, including fixed loads retained."
+    },
+    {
+      "metric": "scaled_permutation_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Reordered model and mesh lists preserve ID-ordered K and load vector."
+    },
+    {
+      "metric": "component_mismatch_count",
+      "operator": "eq",
+      "limit": 0,
+      "unit": "1",
+      "rationale": "One connected frame, disconnected two-member case with free component separately retained; no stabilization."
+    },
+    {
+      "metric": "invalid_cases_rejected",
+      "operator": "eq",
+      "limit": 8,
+      "unit": "1",
+      "rationale": "Eight explicit invalid/request-out-of-scope cases."
+    }
+  ]
+}
