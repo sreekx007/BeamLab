@@ -1,0 +1,13 @@
+{
+  "test_id":"DB-LIN-PHYSICAL-VIEW",
+  "revision":1,
+  "baseline":"899c212221d67420b427a4c545890f603eb61b8b",
+  "scope":"Dry W2.4/W2.5 candidate results, property-only sections, reference local frames, exact static samples, no fabricated solid section, no manufactured relabeling.",
+  "fixture":"fixtures/model.json",
+  "reference":{"length_m":5,"tip_global_force_N":[0,0,-1000],"root_reaction_N":[0,0,1000],"root_moment_Nm":[4000,-3000,0],"tip_global_u_m":[0,0,-0.009920634920634922],"root_section_actions":[0,-1000,0,0,0,-5000],"tip_section_actions":[0,-1000,0,0,0,0],"interior_position_m":[2.5,4, -0.0031001984126984125]},
+  "oracle":"Elastic cantilever v(x)=P*x^2*(3L-x)/(6 E Iz), independent applied force and cut moment, right-hand local x face; exact accepted section stations are separate records; rendered centerline is Hermite interpolation and explicitly labelled.",
+  "acceptance":{"max_displacement_abs_error_m":1e-9,"max_reaction_force_abs_error_N":1e-5,"max_reaction_moment_abs_error_Nm":1e-5,"max_section_action_force_abs_error_N":1e-5,"max_section_action_moment_abs_error_Nm":1e-5,"max_interpolated_midspan_error_m":1e-9},
+  "guards":["dry only; reject free model","stale result unavailable after model edit","failed run never presented as accepted","exact fingerprint for model/mesh/solution/recovery","static result contains no physical time","separate manufactured replay","property-only no fabricated geometry"],
+  "visual_checks":["actual static view and exact node table","section plot components and member stations","deformation scale does not modify raw results","reference overlay and local axes","camera retains position on display control changes","mobile widths 360 and 390, no horizontal overflow, controls adjacent to viewport"],
+  "review_state":"candidate thresholds frozen locally before implementation"
+}

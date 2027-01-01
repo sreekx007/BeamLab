@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BeamLab accepted candidate static result snapshot v0.1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "kind": {
+      "const": "beam_physical_static_candidate"
+    },
+    "status": {
+      "const": "accepted_candidate"
+    },
+    "analysis": {
+      "const": "linear_static_dry_EB"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "model_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mesh_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "solution_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "recovery_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "method": {
+      "const": "W2.4-W2.5"
+    },
+    "frame": {
+      "const": "RH_Z_UP"
+    },
+    "units": {
+      "const": "SI"
+    },
+    "section_frame": {
+      "const": "element_reference_local"
+    },
+    "section_sign": {
+      "const": "positive_local_x_cut_face_on_left_segment"
+    },
+    "section_components": {
+      "const": [
+        "N",
+        "Vy",
+        "Vz",
+        "T",
+        "My",
+        "Mz"
+      ]
+    },
+    "section_units": {
+      "const": [
+        "N",
+        "N",
+        "N",
+        "Nm",
+        "Nm",
+        "Nm"
+      ]
+    },
+    "load_interpretation": {
+      "const": "constant_preview_as_dead_global_for_candidate"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "mesh_node_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "model_node_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reference_xyz_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "displacement_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation_rad": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "reaction_N": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "reaction_Nm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "fixed_dofs": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "ux",
+                "uy",
+                "uz",
+                "rx",
+                "ry",
+                "rz"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "mesh_node_id",
+          "model_node_id",
+          "reference_xyz_m",
+          "displacement_m",
+          "rotation_rad",
+          "reaction_N",
+          "reaction_Nm",
+          "fixed_dofs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "member_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "i": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "j": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "s0_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "s1_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "L_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "reference_axes_global": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "samples": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 101,
+            "items": {
+              "type": "object",
+              "properties": {
+                "xi": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "element_station_m": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "member_station_m": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "cut_side": {
+                  "enum": [
+                    "i_plus",
+                    "interior",
+                    "j_minus"
+                  ]
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              },
+              "required": [
+                "xi",
+                "element_station_m",
+                "member_station_m",
+                "cut_side",
+                "values"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "element_id",
+          "member_id",
+          "i",
+          "j",
+          "s0_m",
+          "s1_m",
+          "L_m",
+          "reference_axes_global",
+          "samples"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "analysis",
+    "model_id",
+    "model_revision",
+    "model_sha256",
+    "mesh_sha256",
+    "solution_sha256",
+    "recovery_sha256",
+    "method",
+    "frame",
+    "units",
+    "section_frame",
+    "section_sign",
+    "section_components",
+    "section_units",
+    "load_interpretation",
+    "nodes",
+    "elements"
+  ],
+  "additionalProperties": false
+}

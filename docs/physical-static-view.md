@@ -1,0 +1,11 @@
+# W2.6 — physical static candidate viewer
+
+The run service generates an exact mesh, solves W2.4, recovers W2.5 section actions and constructs an immutable W2.6 physical snapshot. The viewer consumes this snapshot only, never the manufactured replay. The snapshot binds exact model, mesh, solution and recovery bytes by SHA-256, carries reference global coordinates, global displacement/rotation/reactions and reference-local signed cut actions. No physical time frames are assigned to a static result. A run is available only for its exact model bytes; blocked runs have no accepted snapshot.
+
+The viewer adapts the Frame3D orthographic camera orientations and diverging signed scalar palette (source revision a25625946ac8334c7695ed092c124a2cc00fffe8). It retains BeamLab's existing Canvas2D orthographic projection, not Frame3D's full WebGL/solid-section implementation. Property-only sections do not specify a physical outline. Displayed deformation uses linear axial and cubic Hermite transverse interpolation of small-displacement EB nodal DOFs, with independent display scale; section plots use exact station values including separate one-sided endpoints. The 3D diagram offset uses reference local +y, normalized by the global absolute peak; colour encodes signed value. The exact inspector is authoritative, not graphical interpolation. Force reaction arrows and exact force/moment tables are shown (moment arrows not yet implemented).
+
+## Verification
+- Frozen independent inclined cantilever fixture: SHA-256 a79c0d11ae7f6e1ae41ccc6c616a2ea209853a4f0b0157bce9439290d79e3987. Locally frozen before implementation, not a separate pre-code Git commit.
+- 45 native regression tests passed; actual Canvas2D drawing smoke passed with mocked DOM, static/model/replay/plot. See evidence/w26-native.json and evidence/w26-render.log.
+- Browser tests cover interaction and 360/390 px layout. Local Chromium wrapper has no executable; browser launch failed before tests could execute. CI browser job is configured but results have not been observed. Mobile layout and user acceptance remain pending.
+- This is a dry linear elastic numerical candidate; no nonlinear/dynamic/marine engineering qualification, stress contours, section solids, or commercial solver validation.

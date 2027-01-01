@@ -5,7 +5,7 @@ Browser-first general 3D beam modelling and visualization research application. 
 This repository contains original application code and synthetic examples only. No client/project data, private knowledge records, or third-party reference documents.
 
 ## Current scope
-W0/W1: editable straight-member model, reference geometry/axes, mesh export, manufactured result replay and exact sample inspection. W2.1–W2.4: local 12-DOF linear elastic Euler–Bernoulli stiffness, fixed-reference transformation, dense global stiffness and load assembly, homogeneous support partition and constrained static displacement/reaction solution. W2.5: signed six-component section actions at element stations. Headless candidate only; not wired to browser. No real stress results or marine loading yet.
+W0/W1: editable straight-member model, reference geometry/axes, mesh export, manufactured result replay and exact sample inspection. W2.1–W2.4: local 12-DOF linear elastic Euler–Bernoulli stiffness, fixed-reference transformation, dense global stiffness and load assembly, homogeneous support partition and constrained static displacement/reaction solution. W2.5: signed six-component section actions at element stations. W2.6: physical static candidate viewer with exact signed station actions, global reactions, and scaled deformed centreline. No real stress results or marine loading yet.
 
 ## Run
 Open `index.html` in a modern browser or serve the repository locally with `python -m http.server 8000`. GitHub Pages can serve the same static entry point once configured.
@@ -24,6 +24,6 @@ Run `node --test tests/static-assembly.test.js tests/frame-transform.test.js tes
 
 Run `node --test tests/static-solver.test.js tests/static-assembly.test.js tests/frame-transform.test.js tests/elastic-element.test.js` for W2.4 and preceding regressions. Diagonal-equilibrated Cholesky with explicit pivot and residual/force-moment balance guards; no stabilization or general condition-number certification. Independent straight and inclined cantilever, connected frame and simply supported benchmarks. 600 DOF dense limit. No physical UI result or member station diagrams yet.
 
-W2.5: [section force recovery](docs/section-forces.md) from W2.4 accepted snapshots. Independent signed cut benchmarks and input guards. Run `npm test` for all 40 native regression tests (including W2.5); no browser physical-result integration yet.
+W2.5: [section force recovery](docs/section-forces.md) from W2.4 accepted snapshots. Independent signed cut benchmarks and input guards. Run `npm test` for all 45 native regression tests. W2.6: [physical static viewer](docs/physical-static-view.md); model/replay remain distinct. Browser/mobile acceptance is pending.
 
 Roadmap: independent local linear beam mathematics → assembly → linear dynamics → finite rotations/nonlinear dynamics → contact/cables → marine environment → full-line research benchmarks.

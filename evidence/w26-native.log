@@ -1,0 +1,58 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> beamlab@0.1.0 test
+> node --test tests/native.test.js tests/elastic-element.test.js tests/frame-transform.test.js tests/static-assembly.test.js tests/static-solver.test.js tests/section-forces.test.js tests/physical-static.test.js
+
+✔ DB-LIN-ELEMENT r1: all five frozen acceptance metrics (6.909753ms)
+✔ All 144 entries independently integrated; mixed units scaled (0.299011ms)
+✔ Signed curvature: constant local My and Mz end couples, no shear (0.314765ms)
+✔ Different length and unequal principal properties: entire matrix quadrature (12.310455ms)
+✔ Nonphysical and nonfinite parameters fail closed (4.744231ms)
+✔ Deterministic, fresh matrix and no input mutation (13.434737ms)
+✔ DB-LIN-TRANSFORM r1: all ten frozen acceptance metrics (46.002544ms)
+✔ All four disjoint R blocks: translation and rotational order (3.225461ms)
+✔ Endpoint reversal, unchanged y direction and reversed x/z (31.186295ms)
+✔ Pure axial loading and pure twist do not create spurious conjugate components (4.747002ms)
+✔ Reject forged frame, wrong dimensions, sparse and nonfinite vectors/matrices (21.44758ms)
+✔ Reference-frame identity yields unchanged local stiffness and preserves inputs (1.525566ms)
+✔ DB-W1-AXIS-MESH: exact independent hand triangle and generated mesh (187.42881ms)
+✔ DB-W1-PLAYBACK: exact time, ID, scale and marker (200.396725ms)
+✔ DB-W1-REJECT: all seven listed fault cases blocked; valid original retained (192.989007ms)
+✔ Duplicate JSON keys, invalid numeric and unknown property rejected (0.775877ms)
+✔ Degenerate hint / zero-length rejected and immutable edit (15.021719ms)
+✔ Modified physical bytes cannot reuse original mesh/history (7.948101ms)
+✔ Unconnected draft node is allowed but mesh blocked (0.998757ms)
+✔ Connectivity and unit errors blocked (0.640678ms)
+✔ W2.6 accepted static physical result independent cantilever oracle (132.441774ms)
+✔ W2.6 centreline Hermite display, scale independent of physical data (0.86494ms)
+✔ W2.6 exact identity, local signed samples and colour mapping; no manufactured or altered result accepted (60.983163ms)
+✔ W2.6 blocked runs never produce candidate snapshots (17.442179ms)
+✔ W2.6 exact evidence metrics (2.040678ms)
+✔ W2.5 cantilever signed axial/shear/torsion/both bending, combined and separate actions, zero and compression (662.623641ms)
+✔ W2.5 same physical loads with reversed member direction and explicit rotated axes (64.478552ms)
+✔ W2.5 L-frame independent cut equilibrium and changing member axes (38.293012ms)
+✔ W2.5 simply supported point-load jump kept as distinct one-sided member values (46.481216ms)
+✔ W2.5 rejects stale, malformed, unsupported and inconsistent result candidates (28.360064ms)
+✔ W2.5 custom exact station fractions and deterministic non-mutating snapshot recovery (15.422072ms)
+✔ Capture frozen W2.5 verification metrics and every analytical station comparison (1.989684ms)
+✔ DB-LIN-ASSEMBLY r1: ten frozen metrics (199.364181ms)
+✔ Coarse and refined dimensions and prescribed partition (8.32199ms)
+✔ Fixed-node loads retained and shared-node loads superposed (13.281805ms)
+✔ Connected and disconnected assembly stays unsolved; no stabilization (3.598954ms)
+✔ All eight invalid configurations have a concrete rejection reason (5.239921ms)
+✔ No mutation of inputs, no result payload (23.487948ms)
+✔ DB-LIN-CANTILEVER r1: frozen acceptance metrics (312.911032ms)
+✔ DB-LIN-ROTATED r1: frozen acceptance metrics (1.106186ms)
+✔ DB-LIN-FRAME r1: frozen acceptance metrics (0.795136ms)
+✔ DB-LIN-STATIC-GUARDS r1: frozen acceptance metrics (0.166206ms)
+✔ Signed connected-frame joint actions agree independently with hand equilibrium (1.042442ms)
+✔ Energy/work and fixed zero DOF invariants across all benchmark solves (5.11799ms)
+✔ Blocked cases explicitly rejected without candidate solution (0.522503ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1723.866721
