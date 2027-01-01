@@ -1,0 +1,522 @@
+{
+  "DB-LIN-CANTILEVER": {
+    "test_id": "DB-LIN-CANTILEVER",
+    "revision": 1,
+    "source_plan_sha256": "6030395d9f7974cf6162a733750234a1fb52ecb25511b5c93839825c54558b0e",
+    "inputs": [
+      {
+        "quantity": "beam property set",
+        "value": {
+          "L_m": 4.0,
+          "E_Pa": 200000000000.0,
+          "G_Pa": 80000000000.0,
+          "rho_kg_m3": 7850.0,
+          "A_m2": 0.01,
+          "Iy_m4": 1e-05,
+          "Iz_m4": 2e-05,
+          "J_m4": 1.5e-05,
+          "Ip_m4": 3e-05
+        },
+        "unit": "SI field names"
+      },
+      {
+        "quantity": "support",
+        "value": "fixed at i all six DOFs",
+        "unit": "1"
+      },
+      {
+        "quantity": "uniform subdivisions",
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unit": "1"
+      },
+      {
+        "quantity": "axial force",
+        "value": 10000,
+        "unit": "N"
+      },
+      {
+        "quantity": "torsion",
+        "value": 500,
+        "unit": "Nm"
+      },
+      {
+        "quantity": "each lateral force",
+        "value": 1000,
+        "unit": "N"
+      }
+    ],
+    "acceptance": [
+      {
+        "metric": "max_nonzero_displacement_rotation_relative_error",
+        "operator": "le",
+        "limit": 1e-08,
+        "unit": "1",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_zero_displacement_error",
+        "operator": "le",
+        "limit": 1e-10,
+        "unit": "m",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_zero_rotation_error",
+        "operator": "le",
+        "limit": 1e-10,
+        "unit": "rad",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_force_reaction_error",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "N",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_moment_reaction_error",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "Nm",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      }
+    ]
+  },
+  "DB-LIN-ROTATED": {
+    "test_id": "DB-LIN-ROTATED",
+    "revision": 1,
+    "source_plan_sha256": "dcb9b24e33bd5036db9ac8362f3fb5b2156f8f6b60859c9b8d67e5d3754fbb24",
+    "inputs": [
+      {
+        "quantity": "beam property set",
+        "value": {
+          "L_m": 4.0,
+          "E_Pa": 200000000000.0,
+          "G_Pa": 80000000000.0,
+          "rho_kg_m3": 7850.0,
+          "A_m2": 0.01,
+          "Iy_m4": 1e-05,
+          "Iz_m4": 2e-05,
+          "J_m4": 1.5e-05,
+          "Ip_m4": 3e-05
+        },
+        "unit": "SI field names"
+      },
+      {
+        "quantity": "support",
+        "value": "fixed at i all six DOFs",
+        "unit": "1"
+      },
+      {
+        "quantity": "uniform subdivisions",
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unit": "1"
+      },
+      {
+        "quantity": "A",
+        "value": [
+          0,
+          0,
+          0
+        ],
+        "unit": "m"
+      },
+      {
+        "quantity": "B",
+        "value": [
+          2.4,
+          3.2,
+          0
+        ],
+        "unit": "m"
+      },
+      {
+        "quantity": "local y hint",
+        "value": [
+          0,
+          0,
+          1
+        ],
+        "unit": "1"
+      },
+      {
+        "quantity": "force global",
+        "value": [
+          0,
+          0,
+          1000
+        ],
+        "unit": "N"
+      }
+    ],
+    "acceptance": [
+      {
+        "metric": "max_tip_global_displacement_abs_error",
+        "operator": "le",
+        "limit": 1e-09,
+        "unit": "m",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_tip_global_rotation_abs_error",
+        "operator": "le",
+        "limit": 1e-09,
+        "unit": "rad",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_force_reaction_error",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "N",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_moment_reaction_error",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "Nm",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      }
+    ]
+  },
+  "DB-LIN-FRAME": {
+    "test_id": "DB-LIN-FRAME",
+    "revision": 1,
+    "source_plan_sha256": "3616e0e4e1a15668189b1b5fe0a468df16897842d1626d6c9a75cf91833f9166",
+    "inputs": [
+      {
+        "quantity": "beam property set",
+        "value": {
+          "L_m": 4.0,
+          "E_Pa": 200000000000.0,
+          "G_Pa": 80000000000.0,
+          "rho_kg_m3": 7850.0,
+          "A_m2": 0.01,
+          "Iy_m4": 1e-05,
+          "Iz_m4": 2e-05,
+          "J_m4": 1.5e-05,
+          "Ip_m4": 3e-05
+        },
+        "unit": "SI field names"
+      },
+      {
+        "quantity": "A B C",
+        "value": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ]
+        ],
+        "unit": "m"
+      },
+      {
+        "quantity": "local y hints",
+        "value": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "unit": "1"
+      },
+      {
+        "quantity": "support",
+        "value": "fixed at i all six DOFs",
+        "unit": "1"
+      },
+      {
+        "quantity": "uniform subdivisions",
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unit": "1"
+      },
+      {
+        "quantity": "force at C",
+        "value": [
+          0,
+          0,
+          1000
+        ],
+        "unit": "N"
+      }
+    ],
+    "acceptance": [
+      {
+        "metric": "tip_z_relative_error",
+        "operator": "le",
+        "limit": 1e-08,
+        "unit": "1",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_force_reaction_error",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "N",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_moment_reaction_error",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "Nm",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_joint_force_imbalance",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "N",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      },
+      {
+        "metric": "max_joint_moment_imbalance",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "Nm",
+        "rationale": "Proposed synthetic double-precision comparison; review before coding."
+      }
+    ]
+  },
+  "DB-LIN-STATIC-GUARDS": {
+    "test_id": "DB-LIN-STATIC-GUARDS",
+    "revision": 1,
+    "source_plan_sha256": "ad204ef314032b34c3ff8773187338158b563ee5c9bc3218fe5ddd284bc52b62",
+    "inputs": [
+      {
+        "quantity": "beam property set",
+        "value": {
+          "L_m": 4.0,
+          "E_Pa": 200000000000.0,
+          "G_Pa": 80000000000.0,
+          "rho_kg_m3": 7850.0,
+          "A_m2": 0.01,
+          "Iy_m4": 1e-05,
+          "Iz_m4": 2e-05,
+          "J_m4": 1.5e-05,
+          "Ip_m4": 3e-05
+        },
+        "unit": "SI field names"
+      },
+      {
+        "quantity": "simply supported geometry",
+        "value": {
+          "A_m": [
+            0,
+            0,
+            0
+          ],
+          "MID_m": [
+            2,
+            0,
+            0
+          ],
+          "B_m": [
+            4,
+            0,
+            0
+          ],
+          "y_hint": [
+            0,
+            1,
+            0
+          ],
+          "force_mid_N": [
+            0,
+            1000,
+            0
+          ],
+          "fixed_A": [
+            "ux",
+            "uy",
+            "uz",
+            "rx"
+          ],
+          "fixed_B": [
+            "uy",
+            "uz"
+          ]
+        },
+        "unit": "SI field names"
+      },
+      {
+        "quantity": "guard cases",
+        "value": [
+          "fully free",
+          "insufficient rotational fixity",
+          "disconnected free component",
+          "fixed nodes with applied loads",
+          "zero load stable",
+          "two disconnected independently fixed beams",
+          "high stiffness contrast poorly conditioned cantilever"
+        ],
+        "unit": "1"
+      },
+      {
+        "quantity": "force and moment probe on fixed nodes",
+        "value": [
+          100,
+          -200,
+          300,
+          400,
+          -500,
+          600
+        ],
+        "unit": "N and Nm by DOF"
+      },
+      {
+        "quantity": "numeric policy",
+        "value": {
+          "pivot_min": 1e-12,
+          "symmetry_max": 1e-12,
+          "backward_error_max": 1e-10,
+          "global_balance_max": 1e-10
+        },
+        "unit": "1"
+      },
+      {
+        "quantity": "guard fixture details",
+        "value": {
+          "cantilever_length_m": 4,
+          "y_hint": [
+            0,
+            1,
+            0
+          ],
+          "axial_force_N": 10000,
+          "disconnected_offset_m": [
+            0,
+            10,
+            0
+          ],
+          "insufficient_fixity": [
+            "ux",
+            "uy",
+            "uz"
+          ],
+          "contrast_member_length_m": 2,
+          "contrast_E_G_multiplier": 1e+16,
+          "fixed_load_node": "B",
+          "subdivisions": 1
+        },
+        "unit": "SI field names"
+      }
+    ],
+    "acceptance": [
+      {
+        "metric": "simply_supported_midspan_abs_error",
+        "operator": "le",
+        "limit": 1e-09,
+        "unit": "m",
+        "rationale": "Midspan displacement closed form."
+      },
+      {
+        "metric": "simply_supported_reaction_error",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "N",
+        "rationale": "Each support vertical reaction -500 N."
+      },
+      {
+        "metric": "simply_supported_moment_error",
+        "operator": "le",
+        "limit": 1e-05,
+        "unit": "Nm",
+        "rationale": "Support bending moments zero."
+      },
+      {
+        "metric": "max_backward_error",
+        "operator": "le",
+        "limit": 1e-10,
+        "unit": "1",
+        "rationale": "Scaled componentwise free residual."
+      },
+      {
+        "metric": "max_normalized_global_balance",
+        "operator": "le",
+        "limit": 1e-10,
+        "unit": "1",
+        "rationale": "Normalized force and moment about first mesh node."
+      },
+      {
+        "metric": "fixed_only_force_error",
+        "operator": "le",
+        "limit": 1e-10,
+        "unit": "N",
+        "rationale": "Support reactions exactly opposite fixed nodal loads."
+      },
+      {
+        "metric": "fixed_only_moment_error",
+        "operator": "le",
+        "limit": 1e-10,
+        "unit": "Nm",
+        "rationale": "Support reactions exactly opposite fixed nodal loads."
+      },
+      {
+        "metric": "zero_load_displacement_abs_error",
+        "operator": "le",
+        "limit": 1e-12,
+        "unit": "m",
+        "rationale": "Stable zero-load case."
+      },
+      {
+        "metric": "zero_load_rotation_abs_error",
+        "operator": "le",
+        "limit": 1e-12,
+        "unit": "rad",
+        "rationale": "Stable zero-load case."
+      },
+      {
+        "metric": "disconnected_tip_relative_error",
+        "operator": "le",
+        "limit": 1e-08,
+        "unit": "1",
+        "rationale": "Independently supported identical cantilevers."
+      },
+      {
+        "metric": "blocked_case_count",
+        "operator": "eq",
+        "limit": 4,
+        "unit": "1",
+        "rationale": "Free, partially fixed, disconnected free, extreme stiffness contrast."
+      },
+      {
+        "metric": "valid_case_false_rejection_count",
+        "operator": "eq",
+        "limit": 0,
+        "unit": "1",
+        "rationale": "Four valid guard cases complete."
+      }
+    ]
+  }
+}

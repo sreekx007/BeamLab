@@ -5,7 +5,7 @@ Browser-first general 3D beam modelling and visualization research application. 
 This repository contains original application code and synthetic examples only. No client/project data, private knowledge records, or third-party reference documents.
 
 ## Current scope
-W0/W1: editable straight-member model, reference geometry/axes, mesh export, manufactured result replay and exact sample inspection. W2.1–W2.3: local 12-DOF linear elastic Euler–Bernoulli stiffness, fixed-reference transformation, dense global stiffness and load assembly, homogeneous support partition. No displacement/reaction solve or browser integration. No real stress results or marine loading yet.
+W0/W1: editable straight-member model, reference geometry/axes, mesh export, manufactured result replay and exact sample inspection. W2.1–W2.4: local 12-DOF linear elastic Euler–Bernoulli stiffness, fixed-reference transformation, dense global stiffness and load assembly, homogeneous support partition and constrained static displacement/reaction solution. Headless candidate only; not wired to browser. No real stress results or marine loading yet.
 
 ## Run
 Open `index.html` in a modern browser or serve the repository locally with `python -m http.server 8000`. GitHub Pages can serve the same static entry point once configured.
@@ -18,5 +18,7 @@ Run `node --test tests/elastic-element.test.js` for the W2.1 element gate (indep
 Run `node --test tests/frame-transform.test.js tests/elastic-element.test.js` for W2.2 and W2.1 regressions. W2.2 checks arbitrary orientation, all four transform blocks, global stiffness, work/energy, rigid kinematics, endpoint reversal and failure guards against a frozen synthetic plan. The assembled rotated-cantilever test remains pending.
 
 Run `node --test tests/static-assembly.test.js tests/frame-transform.test.js tests/elastic-element.test.js` for W2.3 and preceding regression gates. Candidate assembly requires exact model/mesh fingerprints and explicit preview-as-dead-global load interpretation; 600 DOF dense limit; disconnected components reported, not stabilized or solved. No engineering result is produced. The future nonlinear architecture uses corotational formulation and unit-quaternion orientation storage; not implemented yet.
+
+Run `node --test tests/static-solver.test.js tests/static-assembly.test.js tests/frame-transform.test.js tests/elastic-element.test.js` for W2.4 and preceding regressions. Diagonal-equilibrated Cholesky with explicit pivot and residual/force-moment balance guards; no stabilization or general condition-number certification. Independent straight and inclined cantilever, connected frame and simply supported benchmarks. 600 DOF dense limit. No physical UI result or member station diagrams yet.
 
 Roadmap: independent local linear beam mathematics → assembly → linear dynamics → finite rotations/nonlinear dynamics → contact/cables → marine environment → full-line research benchmarks.
