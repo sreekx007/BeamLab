@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "node --test tests/native.test.js",
+    "test": "node --test tests/native.test.js tests/elastic-element.test.js tests/frame-transform.test.js tests/static-assembly.test.js tests/static-solver.test.js tests/section-forces.test.js",
     "test:browser": "node tests/browser.test.js",
     "test:render": "node tests/render_harness.js"
   },

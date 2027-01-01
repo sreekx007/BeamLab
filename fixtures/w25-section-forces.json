@@ -1,0 +1,18 @@
+{
+  "test_id": "DB-LIN-SECTION-ACTIONS",
+  "revision": 1,
+  "baseline": "b21ed1c121aabe23a0542a3048447c0f30b2b230",
+  "scope": "Dry straight prismatic linear EB, homogeneous supports, only dead-global nodal forces/moments. Candidate headless result recovery.",
+  "sign_convention": "Resultant acting on positive local x cut face of left segment. N positive tension. Right-hand T, My, Mz; no averaging across member or element ends.",
+  "properties": {"E_Pa":200000000000,"G_Pa":80000000000,"rho_kg_m3":7850,"A_m2":0.01,"Iy_m4":0.00001,"Iz_m4":0.00002,"J_m4":0.000015,"polar_area_m4":0.00003},
+  "station_fractions": [0,0.25,0.5,0.75,1],
+  "subdivisions":[1,2,4],
+  "cantilever": {"length_m":4,"tip_force_N":[10000,1000,-700],"tip_moment_Nm":[500,-200,300],"oracle":"For x from fixed end: [Fx,Fy,Fz,Mx,My-(L-x)Fz,Mz+(L-x)Fy]. Test combined, each of six independent signed loads separately, zero, compression and reverse member orientation."},
+  "rotated": {"a_m":[1,-2,3],"b_m":[3.4,1.2,3],"y_hint":[0,0,1],"reference_axes":[[0.6,0.8,0],[0,0,1],[0.8,-0.6,0]],"local_force_N":[10000,1000,-700],"local_moment_Nm":[500,-200,300],"oracle":"Generate global tip loads with explicit axes; same closed-form local actions and expected declared axes."},
+  "frame": {"a_m":[0,0,0],"b_m":[2,0,0],"c_m":[2,2,0],"load_N":[0,0,1000],"oracle":"AB axes XYZ: [0,0,1000,2000,-1000(2-x),0]; BC local x=Y, y=Z,z=X: [0,1000,0,0,0,1000(2-x)]. At B global equal opposite end actions; no mixing local frames."},
+  "simply_supported": {"length_m":4,"point_load_y_N":1000,"oracle":"Two 2 m members, H=500 N. V_y=+500 left, -500 right; M_z=-500s left and -1000+500s right, with local s from each member i. External point load discontinuity preserved at joint; moment continuous, zero at supports."},
+  "acceptance": {"max_force_absolute_error_N":0.00001,"max_moment_absolute_error_Nm":0.00001,"max_axis_absolute_error":1e-12,"max_station_absolute_error_m":1e-10,"max_endpoint_equilibrium_force_error_N":0.00001,"max_endpoint_equilibrium_moment_error_Nm":0.00001,"max_unloaded_interior_jump_force_N":0.00001,"max_unloaded_interior_jump_moment_Nm":0.00001,"guard_expected_rejections":12},
+  "rejection_cases":["stale model fingerprint","stale mesh fingerprint","wrong solution kind/status","missing element","duplicate element","wrong member/node binding","wrong DOF gather","nonfinite end action","inconsistent end action/displacement","unbalanced free-node solution","invalid station sequence","unsupported interpretation"],
+  "runtime_guard_policy":{"absolute_force_N":1e-6,"absolute_moment_Nm":1e-6,"relative":1e-8,"max_station_count":101,"rationale":"Conservative combined absolute/relative consistency checks scoped to the candidate; benchmark thresholds are independent and not general conditioning certification."},
+  "review_state":"candidate thresholds frozen before implementation; engineering approval pending"
+}

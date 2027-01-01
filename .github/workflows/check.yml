@@ -9,4 +9,4 @@ jobs:
         with:
           node-version: '22'
       - run: python3 build.py && git diff --exit-code -- index.html
-      - run: node --test tests/native.test.js
+      - run: npm test
