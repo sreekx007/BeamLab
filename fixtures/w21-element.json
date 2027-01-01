@@ -1,0 +1,74 @@
+{
+  "test_id": "DB-LIN-ELEMENT",
+  "revision": 1,
+  "source_plan_sha256": "1d74e505990aade665d51ce4c20997b8ca05b4595e77d1e0ef35d489f65c098f",
+  "inputs": [
+    {
+      "quantity": "beam property set",
+      "value": {
+        "L_m": 4.0,
+        "E_Pa": 200000000000.0,
+        "G_Pa": 80000000000.0,
+        "rho_kg_m3": 7850.0,
+        "A_m2": 0.01,
+        "Iy_m4": 1e-05,
+        "Iz_m4": 2e-05,
+        "J_m4": 1.5e-05,
+        "Ip_m4": 3e-05
+      },
+      "unit": "SI field names"
+    },
+    {
+      "quantity": "axial test displacement",
+      "value": 0.0001,
+      "unit": "m"
+    },
+    {
+      "quantity": "twist",
+      "value": 0.001,
+      "unit": "rad"
+    },
+    {
+      "quantity": "uniform curvature",
+      "value": 0.001,
+      "unit": "1/m"
+    }
+  ],
+  "acceptance": [
+    {
+      "metric": "max_relative_energy_error",
+      "operator": "le",
+      "limit": 1e-10,
+      "unit": "1",
+      "rationale": "Proposed synthetic double-precision comparison; review before coding."
+    },
+    {
+      "metric": "scaled_symmetry_error",
+      "operator": "le",
+      "limit": 1e-12,
+      "unit": "1",
+      "rationale": "Proposed synthetic double-precision comparison; review before coding."
+    },
+    {
+      "metric": "max_scaled_rigid_residual",
+      "operator": "le",
+      "limit": 1e-10,
+      "unit": "1",
+      "rationale": "Proposed synthetic double-precision comparison; review before coding."
+    },
+    {
+      "metric": "zero_mode_count",
+      "operator": "eq",
+      "limit": 6,
+      "unit": "1",
+      "rationale": "Exact discrete count in defined fixture."
+    },
+    {
+      "metric": "negative_mode_count",
+      "operator": "eq",
+      "limit": 0,
+      "unit": "1",
+      "rationale": "Exact discrete count in defined fixture."
+    }
+  ]
+}
