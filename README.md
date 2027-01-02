@@ -27,3 +27,5 @@ Run `node --test tests/static-solver.test.js tests/static-assembly.test.js tests
 W2.5: [section force recovery](docs/section-forces.md) from W2.4 accepted snapshots. Independent signed cut benchmarks and input guards. Run `npm test` for all 45 native regression tests. W2.6: [physical static viewer](docs/physical-static-view.md); model/replay remain distinct. Browser/mobile acceptance is pending.
 
 Roadmap: independent local linear beam mathematics → assembly → linear dynamics → finite rotations/nonlinear dynamics → contact/cables → marine environment → full-line research benchmarks.
+
+W3.1–W3.3: [dry linear mass and modal analysis](docs/linear-dynamics-modal.md). Consistent and HRZ-like lumped mass, global mass assembly and uniform base acceleration equivalent loads, symmetric generalized eigenproblem with mass-normalized modes. Headless candidate (120 free DOFs); modal viewer and time integration are future gates. Run `npm test` for 51 native tests.

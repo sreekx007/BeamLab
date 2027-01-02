@@ -1,0 +1,78 @@
+{
+  "fixture_sha256": "f0657a2d33c8fafa1a4b4411a7c2ccadb08a12f1594ad9d1f4f33d9531adf265",
+  "environment": "v24.24.0",
+  "metrics": {
+    "mass_energy_relative_error": 2.268999903795066e-16,
+    "rigid_translation_mass_relative_error": 0,
+    "mass_rotation_energy_relative_error": 2.2689999037950663e-16,
+    "assembly_mass_relative_error": 2.8964799419520006e-16,
+    "base_acceleration_force_relative_error": 1.4482399709760003e-16,
+    "modal_residual_relative_error": 4.969455313440776e-10,
+    "mass_orthogonality_error": 1.454392162258955e-14,
+    "cantilever_first_four_relative_error": 0.00007995889843392687,
+    "axis_invariance_relative_error": 1.0284851213429624e-11,
+    "single_dof_relative_error": 1.9934007490831756e-16
+  },
+  "frequency_convergence": [
+    {
+      "subdivisions": 1,
+      "frequency_Hz": [
+        3.6784561053257323,
+        5.202122512744212,
+        36.24267140278078,
+        51.254877434444026
+      ],
+      "analytical_Hz": [
+        3.6610502875753457,
+        5.177506969218974,
+        22.943410514201634,
+        32.44688231627742
+      ]
+    },
+    {
+      "subdivisions": 2,
+      "frequency_Hz": [
+        3.66282017605617,
+        5.180009969501124,
+        23.138106436150547,
+        32.72222392963694
+      ],
+      "analytical_Hz": [
+        3.6610502875753457,
+        5.177506969218974,
+        22.943410514201634,
+        32.44688231627742
+      ]
+    },
+    {
+      "subdivisions": 4,
+      "frequency_Hz": [
+        3.661170033454811,
+        5.177676315507885,
+        22.970144336169923,
+        32.484689649877865
+      ],
+      "analytical_Hz": [
+        3.6610502875753457,
+        5.177506969218974,
+        22.943410514201634,
+        32.44688231627742
+      ]
+    },
+    {
+      "subdivisions": 8,
+      "frequency_Hz": [
+        3.6610579135651933,
+        5.17751775403363,
+        22.945245044032667,
+        32.4494767332323
+      ],
+      "analytical_Hz": [
+        3.6610502875753457,
+        5.177506969218974,
+        22.943410514201634,
+        32.44688231627742
+      ]
+    }
+  ]
+}

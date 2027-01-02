@@ -1,0 +1,11 @@
+{
+ "id":"DB-LIN-MASS-MODAL","revision":1,
+ "baseline":"f7140b16d99ef5491a4220cf5b055b96bc4ec129",
+ "properties":{"L_m":5,"E_Pa":210000000000,"G_Pa":80769230769.23077,"rho_kg_m3":7850,"A_m2":0.01,"Iy_m4":0.00001,"Iz_m4":0.00002,"J_m4":0.000015,"polar_area_m4":0.00003},
+ "mass_forms":["consistent","hrz_lumped"],
+ "oracle":"Integrate kinetic energy of linear axial/torsional and cubic Hermite transverse velocity fields by independent 4-point Gauss integration; diagonal HRZ mass by per-plane translational mass preservation. Rigid translation total rho*A*L. Cantilever continuum omega=beta^2 sqrt(EI/(rho*A))/L^2, beta=1.875104068711961,4.694091132974175; 1-DOF axial/torsion exact discrete K/M; compare rotated/unrotated spectra. No bending rotary inertia, no shear deformation.",
+ "subdivisions":[1,2,4,8],
+ "criteria":{"mass_energy_relative_error":1e-12,"rigid_translation_mass_relative_error":1e-12,"mass_rotation_energy_relative_error":1e-12,"assembly_mass_relative_error":1e-12,"base_acceleration_force_relative_error":1e-12,"cantilever_first_four_relative_error":0.002,"axis_invariance_relative_error":1e-7,"single_dof_relative_error":1e-12,"modal_residual_relative_error":1e-8,"mass_orthogonality_error":1e-9},
+ "guards":["invalid mass inputs","unsupported mass form","stale mesh","unrestrained model","mechanism","modal cap","all fixed","non-finite acceleration"],
+ "scope":"Dry, prismatic, homogeneous elastic Euler-Bernoulli, fixed reference geometry, no preload/geometric stiffness, no physical time history, candidate headless. Modal maximum 120 free DOFs."
+}
