@@ -1,0 +1,3 @@
+import {createViewer} from './viewer.mjs';
+const viewer=createViewer(),status=document.getElementById('popStatus');let rev=null;
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==window.opener||e.data?.kind!=='beamlab-live-view')return;let {workspace,lines,title,serial}=e.data;if(workspace){const key=serial+':'+workspace.model.model_id+':'+workspace.model.revision;if(rev!==key){viewer.setModel(workspace,rev!==null);rev=key}viewer.setLines(lines);status.textContent=title??workspace.model.title}});document.getElementById('close').onclick=()=>window.close();if(window.opener)window.opener.postMessage({kind:'beamlab-viewer-ready'},location.origin);else status.textContent='Open this viewer using the workbench Pop out button.';

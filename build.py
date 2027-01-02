@@ -1,7 +1,7 @@
 from pathlib import Path
 import json
 p=Path(__file__).parent
-data="const CONTRACTS="+json.dumps({k:json.loads((p/'contracts'/f'{k}.schema.json').read_text()) for k in ('model','mesh','result') } | {'physical':json.loads((p/'contracts/physical-static.schema.json').read_text()), 'modal':json.loads((p/'contracts/physical-modal.schema.json').read_text()), 'transient':json.loads((p/'contracts/physical-transient.schema.json').read_text())})+";\nconst FIXTURE="+json.dumps({k:(p/'fixtures'/f'{k}.json').read_text() for k in ('model','mesh','history')})+";"
+data="const CONTRACTS="+json.dumps({k:json.loads((p/'contracts'/f'{k}.schema.json').read_text()) for k in ('model','mesh','result') } | {'physical':json.loads((p/'contracts/physical-static.schema.json').read_text()), 'modal':json.loads((p/'contracts/physical-modal.schema.json').read_text()), 'transient':json.loads((p/'contracts/physical-transient.schema.json').read_text()), 'transientSettings':json.loads((p/'contracts/transient-settings.schema.json').read_text())})+";\nconst FIXTURE="+json.dumps({k:(p/'fixtures'/f'{k}.json').read_text() for k in ('model','mesh','history')})+";"
 # Preserve verified CommonJS sources unchanged. Embed their existing browser globals or a scoped require facade.
 physical="\n".join((p/'src'/f).read_text() for f in ('elastic-element.js','frame-transform.js','static-assembly.js','static-solver.js'))
 def scoped(name,path,imports):
@@ -19,3 +19,6 @@ physical+=scoped("BeamModalRun","run/modal-run.js",{"../core.js":"BeamCore","../
 physical+=scoped("BeamModalView","ui/viewer/modal-view.js",{"../../core.js":"BeamCore","./static-view.js":"BeamStaticView"})
 s=(p/'src/shell.html').read_text().replace('/*__DATA__*/',data).replace('/*__CORE__*/',(p/'src/core.js').read_text()).replace('/*__PHYSICAL__*/',physical).replace('/*__APP__*/',(p/'src/app.js').read_text())
 (p/'index.html').write_text(s)
+# Workbench page uses the exact same verified solver and schemas as the legacy UI.
+workbench_physical=physical+scoped('BeamNewmark','numerics/newmark.js',{})+scoped('BeamTransientRun','run/transient-run.js',{'../core.js':'BeamCore','../analysis/dynamic-assembly.js':'BeamDynamicAssembly','../numerics/newmark.js':'BeamNewmark'})
+(p/'workbench'/'runtime.js').write_text(data+"\n"+(p/'src/core.js').read_text()+"\n"+workbench_physical+"\nglobalThis.BeamLabRuntime=Object.freeze({C:BeamCore,S:CONTRACTS,Static:BeamStaticRun,Modal:BeamModalRun,StaticView:BeamStaticView,ModalView:BeamModalView,DynamicAssembly:BeamDynamicAssembly,Transient:BeamTransientRun});\n")

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BeamLab | Parametric workbench</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script src="runtime.js"></script><script type="module" src="app.mjs"></script></head><body>
+<header class="head"><div class="brand"><div class="brand-mark">B</div><div><div class="brand-name">BeamLab <span> / SSKM</span></div><h1>Parametric structure workbench</h1></div></div><nav class="header-actions"><a href="../">Classic workbench</a><button id="openWorkspace">Open model</button><button id="saveWorkspace" class="primary">Save workspace</button><input type="file" id="file" accept=".json,application/json" hidden></nav></header>
+<div class="overview"><div><span class="subtle">Current model</span><strong id="modelTitle">Cantilever / fixed-free</strong></div><div class="counts" id="counts"></div><div class="candidate">Research prototype · SI units</div></div>
+<main class="layout">
+<section class="editor" aria-label="Model editor">
+<nav class="tabs" aria-label="Workbench sections"><button data-tab="geometry" aria-selected="true">Geometry</button><button data-tab="sections">Sections</button><button data-tab="supports">Supports</button><button data-tab="loads">Loads</button><button data-tab="analysis">Analysis</button></nav>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="panel" class="panel"></div>
+</section>
+<aside class="visual" aria-label="Structure viewer">
+<div class="visualhead"><div><h2>3D model</h2><p id="viewSub" class="subtle">Reference geometry · Z up</p></div><button id="popout" title="Open live viewer in another window">↗ Pop out</button></div>
+<div class="stage" id="stage"><canvas id="scene"></canvas><div id="labels" class="labels"></div><div class="viewbuttons"><button data-view="iso" aria-pressed="true">3D</button><button data-view="plan">XY</button><button data-view="front">XZ</button><button data-view="side">YZ</button><button data-view="quad">4 views</button><button id="fit">Fit</button><button id="pan" aria-pressed="false">Pan</button></div><div id="fallback" class="fallback" hidden></div><dl id="memberInfo" class="member-info" hidden></dl><div class="viewport-tag" id="viewerMode">Reference geometry</div></div>
+<div class="layers"><label><input type="checkbox" data-layer="solid" checked> Sections</label><label><input type="checkbox" data-layer="edges" checked> Edges</label><label><input type="checkbox" data-layer="lines" checked> Centrelines</label><label><input type="checkbox" data-layer="labels"> IDs</label><label><input type="checkbox" data-layer="triads"> Local axes</label><label><input type="checkbox" data-layer="supports" checked> Supports</label><label><input type="checkbox" id="showLoads" checked> Loads</label></div>
+<div class="viewfooter"><span><i class="legend-ref"></i>Reference</span><span><i class="legend-def"></i>Result centreline</span><span id="viewerNote">Drag to rotate · pinch or scroll to zoom</span></div>
+<section class="results" id="resultPane" hidden><div id="resultContent"></div></section>
+</aside>
+</main><footer>BeamLab · Geometry and numerical research workbench. Candidate results are not engineering-approved.</footer>
+</body></html>

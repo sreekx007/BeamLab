@@ -1,0 +1,1 @@
+three.js 0.187.0 (MIT, see LICENSE), from the npm package: build/three.module.js, build/three.core.js, examples/jsm/controls/OrbitControls.js, examples/jsm/renderers/CSS2DRenderer.js. Used by frame-analysis/.
