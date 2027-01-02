@@ -266,16 +266,21 @@ export function createScene(canvas, labelHost) {
     const len = 0.22 * span;
     const axes = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
     const top = o => o.traverse(c => { if (c.material) { c.material.depthTest = false; c.renderOrder = 30; } });
+    const maxQ=loads.reduce((q,l)=>l.distributed?Math.max(q,Math.hypot(...l.F)):q,1e-30);
+    const curves=new Map();
     for (const l of loads) {
       const p = new THREE.Vector3(...l.at);
       (l.F ?? []).forEach((v, a) => {
         if (!v) return;
         const d = axes[a].clone().multiplyScalar(Math.sign(v));
-        const tail = p.clone().addScaledVector(d, -len);
-        const arrow = new THREE.ArrowHelper(d, tail, len, 0xd0392b, 0.24 * len, 0.13 * len);
+        const extent=l.distributed?len*Math.abs(v)/maxQ:len;
+        const tail = p.clone().addScaledVector(d, -extent);
+        if(l.distributed&&!l.arrow)return;
+        const arrow = new THREE.ArrowHelper(d, tail, extent, 0xd0392b, Math.min(0.24*len,0.35*extent), Math.min(0.13*len,0.22*extent));
         top(arrow); g.add(arrow);
-        g.add(label(l.text('F', a, v), tail, 'load'));
+        if(!l.distributed||l.label)g.add(label(l.text('F', a, v), tail, 'load'));
       });
+      if(l.distributed){let pts=curves.get(l.curve_key)??[];pts.push(p.clone().addScaledVector(new THREE.Vector3(...l.F),-len/maxQ));curves.set(l.curve_key,pts)}
       (l.M ?? []).forEach((v, a) => {
         if (!v) return;
         const d = axes[a].clone().multiplyScalar(Math.sign(v));
@@ -288,6 +293,7 @@ export function createScene(canvas, labelHost) {
         g.add(label(l.text('M', a, v), p.clone().addScaledVector(d, 1.08 * len), 'load moment'));
       });
     }
+    for(const pts of curves.values()){if(pts.length<2)continue;let line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xd0392b,depthTest:false}));line.renderOrder=30;g.add(line)}
   }
 
   function withPoints(b, pts, pad) {
