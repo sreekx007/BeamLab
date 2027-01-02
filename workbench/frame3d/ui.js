@@ -162,7 +162,15 @@ export function createUI(view, els) {
 
   // The canvas is sized by CSS (#stage); follow it, whatever resized it.
   // A view that was moved by hand stays as it is.
-  new ResizeObserver(() => { view.resize(moved); if (!moved) attachControls(); requestRender(); }).observe(els.canvas);
+  let oldAspect = 0;
+  new ResizeObserver(() => {
+    const aspect = els.canvas.clientWidth / Math.max(1, els.canvas.clientHeight);
+    if (oldAspect && Math.abs(Math.log(aspect / oldAspect)) > 0.18) moved = false;
+    oldAspect = aspect;
+    view.resize(moved);
+    if (!moved) attachControls();
+    requestRender();
+  }).observe(els.canvas);
   window.matchMedia?.('(prefers-color-scheme: dark)')
     .addEventListener?.('change', () => { view.applyTheme(); requestRender(); });
 
