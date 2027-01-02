@@ -29,3 +29,5 @@ W2.5: [section force recovery](docs/section-forces.md) from W2.4 accepted snapsh
 Roadmap: independent local linear beam mathematics → assembly → linear dynamics → finite rotations/nonlinear dynamics → contact/cables → marine environment → full-line research benchmarks.
 
 W3.1–W3.3: [dry linear mass and modal analysis](docs/linear-dynamics-modal.md). Consistent and HRZ-like lumped mass, global mass assembly and uniform base acceleration equivalent loads, symmetric generalized eigenproblem with mass-normalized modes. Headless candidate (120 free DOFs); modal viewer and time integration are future gates. Run `npm test` for 53 native tests.
+
+W3.4–W3.5: [modal viewer, free-body modes and undamped Newmark time integration](docs/w34-w35-modal-transient.md). Run modes in the existing browser model; select and animate illustrative mode shape. Physical transient solver is headless with explicit exact sampled loads, settings and result contracts; full transient UI deferred to interface review. 60 native tests.

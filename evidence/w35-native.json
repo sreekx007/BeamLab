@@ -1,0 +1,75 @@
+{
+  "fixture_sha256": "ec38d6d07e8803ebe1fdddbc46f1c6444559eb0b4b3b3cb3f762312e1eba3e52",
+  "environment": "v24.24.0",
+  "modal": {
+    "rigid_subspace_projection_error": 3.1279565027948295e-13,
+    "rigid_residual_scaled": 3.1686713177140006e-16,
+    "positive_residual": 1.167414529617859e-12,
+    "mass_orthogonality": 8.43769498715119e-15,
+    "rigid_modes_1_components": 6,
+    "rigid_modes_2_components": 12,
+    "display_checks_passed": 1
+  },
+  "sdof": {
+    "max_initial_acceleration_error": 1.1102230246251565e-16,
+    "max_free_step_discrete_phase_displacement_error": 9.020562075079397e-17,
+    "max_free_energy_relative_drift": 3.642919299551295e-15,
+    "max_scaled_residual": 2.192587051223785e-16,
+    "fine_max_displacement_error_normalized": 0.00041229844302079904,
+    "min_error_reduction_each_halving": 3.9969467485574675,
+    "refinement_errors": [
+      0.006589020703281589,
+      0.001648513507381509,
+      0.00041229844302079904
+    ]
+  },
+  "free_translation": {
+    "max_node_displacement_error": 3.903127820947816e-18,
+    "max_rotation_error": 0,
+    "max_internal_force": 0,
+    "max_internal_moment": 0,
+    "max_momentum_relative_drift": 0,
+    "artificial_support_count": 0
+  },
+  "beam": {
+    "max_free_energy_relative_drift": 3.9278719907963074e-11,
+    "mesh16_fine_max_tip_error_normalized": 0.00009836061832041443,
+    "semidiscrete_max_tip_error_normalized": 1.1077916362012274e-11,
+    "sweep": [
+      {
+        "mesh": 8,
+        "dt_fraction": 0.0025,
+        "tip_error_normalized": 0.00008896280779538412
+      },
+      {
+        "mesh": 16,
+        "dt_fraction": 0.01,
+        "tip_error_normalized": 0.001582443771735581
+      },
+      {
+        "mesh": 16,
+        "dt_fraction": 0.005,
+        "tip_error_normalized": 0.0003952689418524058
+      },
+      {
+        "mesh": 16,
+        "dt_fraction": 0.0025,
+        "tip_error_normalized": 0.00009836061832041443
+      },
+      {
+        "mesh": 32,
+        "dt_fraction": 0.0025,
+        "tip_error_normalized": 0.00009895088221772985
+      }
+    ]
+  },
+  "guards": [
+    "negative dt",
+    "sample count mismatch",
+    "nonzero fixed initial",
+    "stale identity",
+    "oversize",
+    "damping unsupported",
+    "nonfinite"
+  ]
+}

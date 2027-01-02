@@ -4,7 +4,7 @@ const {createCanvas}=require('@napi-rs/canvas'),vm=require('node:vm'),fs=require
 const dir=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(dir,p),'utf8');
 let els=new Map;
 function el(id=''){if(els.has(id))return els.get(id);let raw=id==='scene'?createCanvas(850,540):id==='plot'?createCanvas(520,135):null;
- let e={id,textContent:'',innerHTML:'',value:id==='deformScale'?'1':id==='speed'?'1':id==='sectionComponent'?'Mz':'0',checked:['showAxes','showLabels','reference','showDiagram'].includes(id),disabled:false,hidden:false,className:'',children:[],classList:{toggle(){}},setAttribute(){},getAttribute(){return "false"},append(x){this.children.push(x)},replaceChildren(){this.children=[]},getBoundingClientRect(){return {width:id==='scene'?850:520,height:id==='scene'?540:135,left:0,top:0}},getContext(...args){return raw.getContext(...args)},raw};
+ let e={id,textContent:'',innerHTML:'',value:id==='deformScale'?'1':id==='speed'?'1':id==='sectionComponent'?'Mz':id==='modalAmp'?'0.5':'0',checked:['showAxes','showLabels','reference','showDiagram'].includes(id),disabled:false,hidden:false,className:'',children:[],classList:{toggle(){}},setAttribute(){},getAttribute(){return "false"},append(x){this.children.push(x)},replaceChildren(){this.children=[]},getBoundingClientRect(){return {width:id==='scene'?850:520,height:id==='scene'?540:135,left:0,top:0}},getContext(...args){return raw.getContext(...args)},raw};
  if(raw)Object.defineProperties(e,{width:{get:()=>raw.width,set:v=>raw.width=v},height:{get:()=>raw.height,set:v=>raw.height=v}});
  if(id)els.set(id,e);return e}
 let ctx=vm.createContext({console,TextEncoder,TextDecoder,crypto,structuredClone,performance,devicePixelRatio:1,ResizeObserver:class{observe(){}},document:{getElementById:el,createElement:()=>el(),querySelectorAll:()=>[]},cancelAnimationFrame(){},requestAnimationFrame(){return 1},setTimeout,clearTimeout});
@@ -14,4 +14,7 @@ assert.match(el('inspector').innerHTML,/Raw displacement XYZ/);assert.match(el('
 fs.writeFileSync(path.join(dir,'evidence/w26-static-scene.png'),el('scene').raw.toBuffer('image/png'));fs.writeFileSync(path.join(dir,'evidence/w26-static-plot.png'),el('plot').raw.toBuffer('image/png'));
 vm.runInContext("selectStatic('node','N-A');",ctx);assert.match(el('inspector').innerHTML,/0, 0, 1000/);
 vm.runInContext("edit(n=>{n.supports=[]})",ctx);assert.equal(el('staticMode').disabled,true);await vm.runInContext("solveStatic()",ctx);assert.match(el('resultBadge').textContent,/blocked/);
-console.log('PASS actual Canvas2D static/model/replay/plot draw paths with mocked DOM; no native browser interaction or layout tested.');})().catch(e=>{console.error(e);process.exitCode=1});
+await vm.runInContext("resetDemo()",ctx);await vm.runInContext("solveModal()",ctx);assert.match(el('resultBadge').textContent,/Modal/);assert.match(el('inspector').innerHTML,/Mass-normalised/);assert.match(el('modalStatus').textContent,/Hz/);
+fs.writeFileSync(path.join(dir,'evidence/w35-modal-scene.png'),el('scene').raw.toBuffer('image/png'));fs.writeFileSync(path.join(dir,'evidence/w35-modal-spectrum.png'),el('plot').raw.toBuffer('image/png'));
+vm.runInContext("setMode('model');edit(n=>{n.supports=[]})",ctx);assert.equal(el('modalMode').disabled,true);await vm.runInContext("solveModal()",ctx);assert.match(el('modalStatus').textContent,/Verified rigid-body mode/);
+console.log('PASS actual Canvas2D static/model/replay/modal/plot draw paths with mocked DOM; no native browser interaction or layout tested.');})().catch(e=>{console.error(e);process.exitCode=1});

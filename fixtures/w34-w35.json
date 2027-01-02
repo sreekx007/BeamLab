@@ -1,0 +1,9 @@
+{
+ "id":"DB-LIN-FREE-MODAL-NEWMARK-NATIVE","revision":1,"baseline":"8dd04b1ab6f2549ec064262f1dcafe0789865acf",
+ "scope":"Dry, fixed-reference linear EB; homogeneous fixed supports or fully free components; modal shape display is illustrative phase, not transient motion. Undamped constant-step average acceleration Newmark, full DOF state and explicit exact force samples. No nonlinear or marine effects.",
+ "modal":{"free_components":[1,2],"expected_rigid_modes_per_free_component":6,"rigid_subspace_projection_error":1e-8,"rigid_residual_scaled":1e-10,"positive_residual":1e-8,"mass_orthogonality":1e-9,"guards":["partially restrained mechanism","stale model","mismatched shape","invalid phase"]},
+ "sdof":{"m_kg":2,"k_N_m":50,"q0_m":0.01,"step_N":1,"v0_m_s":0,"duration_s":2,"dt_s":[0.02,0.01,0.005],"criteria":{"fine_max_displacement_error_normalized":0.001,"min_error_reduction_each_halving":3,"max_free_energy_relative_drift":1e-9,"max_initial_acceleration_error":1e-12,"max_free_step_discrete_phase_displacement_error":1e-10,"max_scaled_residual":1e-10}},
+ "free_translation":{"velocity_m_s":[0.001,-0.002,0.001],"dt_s":0.01,"steps":100,"criteria":{"max_node_displacement_error":1e-9,"max_rotation_error":1e-10,"max_internal_force":1e-5,"max_internal_moment":1e-5,"max_momentum_relative_drift":1e-8,"artificial_support_count":0}},
+ "beam":{"mesh":[8,16,32],"dt_fraction":[0.01,0.005,0.0025],"tip_amplitude_m":0.001,"frequency_Hz":5.5825300667,"periods":1,"criteria":{"mesh16_fine_max_tip_error_normalized":0.01,"max_free_energy_relative_drift":1e-8,"semidiscrete_max_tip_error_normalized":1e-8}},
+ "guards":["non-finite input","negative dt","sample count mismatch","support initial displacement nonzero","stale model/mesh identity","oversize","unsupported damping"]
+}

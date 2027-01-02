@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "model_id",
+    "model_revision",
+    "model_sha256",
+    "mesh_sha256",
+    "units",
+    "frame",
+    "mass_form",
+    "kind",
+    "solution_sha256",
+    "method",
+    "nodes",
+    "elements",
+    "fixed",
+    "free",
+    "modes",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "status": {
+      "const": "accepted_candidate"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mesh_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "units": {
+      "const": "SI"
+    },
+    "frame": {
+      "const": "RH_Z_UP"
+    },
+    "mass_form": {
+      "enum": [
+        "consistent",
+        "hrz_lumped"
+      ]
+    },
+    "kind": {
+      "const": "beam_physical_modal_candidate"
+    },
+    "solution_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "method": {
+      "const": "linear_dry_generalized_eigenproblem"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mesh_node_id",
+          "model_node_id",
+          "reference_xyz_m",
+          "dof_start"
+        ],
+        "properties": {
+          "mesh_node_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_node_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reference_xyz_m": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "dof_start": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "minItems": 2
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "element_id",
+          "member_id",
+          "i",
+          "j",
+          "L_m",
+          "reference_axes_global"
+        ],
+        "properties": {
+          "element_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "member_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "i": {
+            "type": "string",
+            "minLength": 1
+          },
+          "j": {
+            "type": "string",
+            "minLength": 1
+          },
+          "L_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "reference_axes_global": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "fixed": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 0
+    },
+    "free": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 1
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "mode_type",
+          "lambda_rad2_s2",
+          "raw_lambda_rad2_s2",
+          "frequency_Hz",
+          "mass_normalized_shape",
+          "residual_relative"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mode_type": {
+            "enum": [
+              "rigid_body",
+              "elastic"
+            ]
+          },
+          "lambda_rad2_s2": {
+            "type": "number",
+            "minimum": 0
+          },
+          "raw_lambda_rad2_s2": {
+            "type": "number"
+          },
+          "frequency_Hz": {
+            "type": "number",
+            "minimum": 0
+          },
+          "mass_normalized_shape": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 600
+          },
+          "residual_relative": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 120
+    },
+    "diagnostics": {
+      "type": "object"
+    }
+  }
+}

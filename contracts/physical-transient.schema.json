@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "model_id",
+    "model_revision",
+    "model_sha256",
+    "mesh_sha256",
+    "units",
+    "frame",
+    "mass_form",
+    "kind",
+    "method",
+    "settings_sha256",
+    "dt_s",
+    "dofs",
+    "fixed",
+    "free",
+    "frames",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "status": {
+      "const": "accepted_candidate"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mesh_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "units": {
+      "const": "SI"
+    },
+    "frame": {
+      "const": "RH_Z_UP"
+    },
+    "mass_form": {
+      "enum": [
+        "consistent",
+        "hrz_lumped"
+      ]
+    },
+    "kind": {
+      "const": "beam_physical_transient_candidate"
+    },
+    "method": {
+      "const": "linear_undamped_newmark_average_acceleration"
+    },
+    "settings_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "dt_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "dofs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "mesh_node_id",
+          "model_node_id",
+          "component",
+          "unit",
+          "conjugate_unit",
+          "fixed"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mesh_node_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_node_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "component": {
+            "enum": [
+              "ux",
+              "uy",
+              "uz",
+              "rx",
+              "ry",
+              "rz"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "m",
+              "rad"
+            ]
+          },
+          "conjugate_unit": {
+            "enum": [
+              "N",
+              "Nm"
+            ]
+          },
+          "fixed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 6
+    },
+    "fixed": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 0
+    },
+    "free": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 1
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "time_s",
+          "q",
+          "v",
+          "a",
+          "kinetic_J",
+          "strain_J",
+          "external_work_J",
+          "energy_balance_relative",
+          "residual_relative",
+          "internal_actions",
+          "momentum",
+          "applied_loads",
+          "support_reactions"
+        ],
+        "properties": {
+          "time_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "q": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 600
+          },
+          "v": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 600
+          },
+          "a": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 600
+          },
+          "kinetic_J": {
+            "type": "number"
+          },
+          "strain_J": {
+            "type": "number"
+          },
+          "external_work_J": {
+            "type": "number"
+          },
+          "energy_balance_relative": {
+            "type": "number",
+            "minimum": 0
+          },
+          "residual_relative": {
+            "type": "number",
+            "minimum": 0
+          },
+          "internal_actions": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 600
+          },
+          "momentum": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 600
+          },
+          "applied_loads": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 600
+          },
+          "support_reactions": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 600
+          }
+        }
+      },
+      "minItems": 2,
+      "maxItems": 2001
+    },
+    "diagnostics": {
+      "type": "object"
+    }
+  }
+}

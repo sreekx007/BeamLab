@@ -1,0 +1,73 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> beamlab@0.1.0 test
+> node --test tests/native.test.js tests/elastic-element.test.js tests/frame-transform.test.js tests/static-assembly.test.js tests/static-solver.test.js tests/section-forces.test.js tests/physical-static.test.js tests/dynamics-modal.test.js tests/sskm-dynamic-benchmarks.test.js tests/w34-w35.test.js
+
+✔ W3.1 independent quadrature kinetic energy and rigid translations (8.952423ms)
+✔ W3.2 assembly and rigid base acceleration for both mass forms (181.618719ms)
+✔ W3.3 cantilever convergence, rotated spectra, mass-normalized shapes (269.898623ms)
+✔ W3.3 single-DOF axial and torsional exact frequencies with both mass forms (53.643305ms)
+✔ W3 guards reject invalid properties, stale identity, mechanisms, caps, acceleration (115.898221ms)
+✔ W3 evidence metrics (1.561859ms)
+✔ DB-LIN-ELEMENT r1: all five frozen acceptance metrics (1.780122ms)
+✔ All 144 entries independently integrated; mixed units scaled (0.359842ms)
+✔ Signed curvature: constant local My and Mz end couples, no shear (0.920871ms)
+✔ Different length and unequal principal properties: entire matrix quadrature (2.973175ms)
+✔ Nonphysical and nonfinite parameters fail closed (9.659298ms)
+✔ Deterministic, fresh matrix and no input mutation (3.283414ms)
+✔ DB-LIN-TRANSFORM r1: all ten frozen acceptance metrics (1.315475ms)
+✔ All four disjoint R blocks: translation and rotational order (0.990404ms)
+✔ Endpoint reversal, unchanged y direction and reversed x/z (8.021388ms)
+✔ Pure axial loading and pure twist do not create spurious conjugate components (0.295727ms)
+✔ Reject forged frame, wrong dimensions, sparse and nonfinite vectors/matrices (0.688218ms)
+✔ Reference-frame identity yields unchanged local stiffness and preserves inputs (1.371677ms)
+✔ DB-W1-AXIS-MESH: exact independent hand triangle and generated mesh (42.279047ms)
+✔ DB-W1-PLAYBACK: exact time, ID, scale and marker (17.777468ms)
+✔ DB-W1-REJECT: all seven listed fault cases blocked; valid original retained (100.062492ms)
+✔ Duplicate JSON keys, invalid numeric and unknown property rejected (1.557362ms)
+✔ Degenerate hint / zero-length rejected and immutable edit (0.635449ms)
+✔ Modified physical bytes cannot reuse original mesh/history (19.127584ms)
+✔ Unconnected draft node is allowed but mesh blocked (13.305789ms)
+✔ Connectivity and unit errors blocked (0.753664ms)
+✔ W2.6 accepted static physical result independent cantilever oracle (99.233877ms)
+✔ W2.6 centreline Hermite display, scale independent of physical data (2.670879ms)
+✔ W2.6 exact identity, local signed samples and colour mapping; no manufactured or altered result accepted (64.651477ms)
+✔ W2.6 blocked runs never produce candidate snapshots (26.694078ms)
+✔ W2.6 exact evidence metrics (2.263706ms)
+✔ W2.5 cantilever signed axial/shear/torsion/both bending, combined and separate actions, zero and compression (626.144994ms)
+✔ W2.5 same physical loads with reversed member direction and explicit rotated axes (81.330908ms)
+✔ W2.5 L-frame independent cut equilibrium and changing member axes (24.349128ms)
+✔ W2.5 simply supported point-load jump kept as distinct one-sided member values (22.548612ms)
+✔ W2.5 rejects stale, malformed, unsupported and inconsistent result candidates (26.471951ms)
+✔ W2.5 custom exact station fractions and deterministic non-mutating snapshot recovery (5.477837ms)
+✔ Capture frozen W2.5 verification metrics and every analytical station comparison (1.402974ms)
+✔ SSKM DB-LIN-MASS original 4 m benchmark (3.150207ms)
+✔ SSKM DB-LIN-MODAL original fixed and free cantilever, 2/4/8/16 meshes (679.481417ms)
+✔ DB-LIN-ASSEMBLY r1: ten frozen metrics (313.944887ms)
+✔ Coarse and refined dimensions and prescribed partition (1.850716ms)
+✔ Fixed-node loads retained and shared-node loads superposed (0.360403ms)
+✔ Connected and disconnected assembly stays unsolved; no stabilization (0.2366ms)
+✔ All eight invalid configurations have a concrete rejection reason (0.363357ms)
+✔ No mutation of inputs, no result payload (40.601271ms)
+✔ DB-LIN-CANTILEVER r1: frozen acceptance metrics (351.51983ms)
+✔ DB-LIN-ROTATED r1: frozen acceptance metrics (1.487639ms)
+✔ DB-LIN-FRAME r1: frozen acceptance metrics (0.134399ms)
+✔ DB-LIN-STATIC-GUARDS r1: frozen acceptance metrics (0.111485ms)
+✔ Signed connected-frame joint actions agree independently with hand equilibrium (0.195208ms)
+✔ Energy/work and fixed zero DOF invariants across all benchmark solves (0.882384ms)
+✔ Blocked cases explicitly rejected without candidate solution (0.541651ms)
+✔ W3.4 six rigid modes and verified independent nullspace per free component (327.125436ms)
+✔ W3.4 immutable mode snapshot, exact identity and signed display phase (78.577643ms)
+✔ SSKM DB-LIN-SDOF free and right-limit step, phase and refinement (12.774703ms)
+✔ SSKM DB-LIN-FREE free translation and momentum, static remains blocked (58.548686ms)
+✔ SSKM DB-LIN-BEAM-TIME independent continuum mode and discrete mode transient (3446.264674ms)
+✔ W3.5 invalid input and stale result guards (12.771579ms)
+✔ W3.4–W3.5 evidence (3.216625ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4899.391828
