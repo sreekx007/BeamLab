@@ -31,7 +31,7 @@ export function createUI(view, els) {
   function requestRender() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(() => { pending = false; view.render(); });
+    requestAnimationFrame(() => { pending = false; view.render(); els.afterRender?.(); });
   }
 
   function attachControls(target = null) {
@@ -120,7 +120,7 @@ export function createUI(view, els) {
   els.canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
   els.canvas.addEventListener('pointerup', e => {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
-    if (!picking || view.state.view === 'quad' || !bundle) return;
+    if (!picking || view.state.view === 'quad' || !bundle || els.selectionActive?.()) return;
     const r = els.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1,
                                   -((e.clientY - r.top) / r.height) * 2 + 1);

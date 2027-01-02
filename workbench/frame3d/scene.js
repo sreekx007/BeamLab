@@ -307,7 +307,7 @@ export function createScene(canvas, labelHost) {
   };
   const radius = () => {
     const b = state.bounds;
-    return 0.5 * Math.hypot(...b.hi.map((h, i) => h - b.lo[i]));
+    return Math.max(0.1, 0.5 * Math.hypot(...b.hi.map((h, i) => h - b.lo[i])));
   };
   const aspectOf = (w, h) => Math.max(w, 1) / Math.max(h, 1);
 
@@ -349,7 +349,7 @@ export function createScene(canvas, labelHost) {
     const right = new THREE.Vector3().crossVectors(up, dir);
     const ext = b.hi.map((h, i) => h - b.lo[i]);
     const half = a => 0.5 * (Math.abs(a.x) * ext[0] + Math.abs(a.y) * ext[1] + Math.abs(a.z) * ext[2]);
-    return 1.12 * Math.max(half(up), half(right) / aspect);
+    return Math.max(0.1, 1.12 * Math.max(half(up), half(right) / aspect));
   }
 
   function applyOrtho(key, aspect, hh) {
