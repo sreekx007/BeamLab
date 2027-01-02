@@ -1,0 +1,69 @@
+{
+  "mass": {
+    "max_generalized_mass_inertia_relative_error": 0,
+    "max_energy_relative_error": 0,
+    "scaled_symmetry_error": 0,
+    "cholesky_failure_count": 0
+  },
+  "fixed_modal": {
+    "meshes": [
+      {
+        "subdivisions": 2,
+        "bending_Hz": [
+          5.585228870316663,
+          7.898706417359587,
+          35.28199962332919,
+          49.896282374954566
+        ],
+        "axial_Hz": 323.62934605257493,
+        "torsion_Hz": 144.7314434574721,
+        "max_scaled_positive_mode_residual": 2.9447446786120313e-13,
+        "negative_modes": 0
+      },
+      {
+        "subdivisions": 4,
+        "bending_Hz": [
+          5.58271266055435,
+          7.895147959387946,
+          35.02588364579025,
+          49.53407968597856
+        ],
+        "axial_Hz": 317.5023266281689,
+        "torsion_Hz": 141.99135707098523,
+        "max_scaled_positive_mode_residual": 1.3419467027790785e-12,
+        "negative_modes": 0
+      },
+      {
+        "subdivisions": 8,
+        "bending_Hz": [
+          5.5825416952207485,
+          7.8949061778944705,
+          34.98791611294633,
+          49.48038548610083
+        ],
+        "axial_Hz": 315.978549439506,
+        "torsion_Hz": 141.3099031957021,
+        "max_scaled_positive_mode_residual": 6.662481937657874e-11,
+        "negative_modes": 0
+      },
+      {
+        "subdivisions": 16,
+        "bending_Hz": [
+          5.582530797038003,
+          7.894890765536627,
+          34.98529744045674,
+          49.476682123950646
+        ],
+        "axial_Hz": 315.5982477872616,
+        "torsion_Hz": 141.139827126424,
+        "max_scaled_positive_mode_residual": 7.158291905281867e-10,
+        "negative_modes": 0
+      }
+    ],
+    "fine_max_first_two_bending_relative_error": 0.000005095839587557149,
+    "fine_max_axial_torsion_relative_error": 0.00040165762110802485,
+    "max_scaled_positive_mode_residual": 7.158291905281867e-10,
+    "negative_modes": 0
+  },
+  "free_modal": "Not executed: explicit unrestrained-model guard; 6 rigid mode criterion outstanding"
+}

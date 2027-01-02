@@ -1,7 +1,7 @@
 // W3.3 symmetric generalized eigensolution; no damping, prestress or rigid modes.
 'use strict';
 const A=require('../analysis/dynamic-assembly.js');
-const policy=Object.freeze({max_free_dofs:120,max_sweeps:100,offdiag_relative:1e-13,min_mass_pivot:1e-12,min_eigen_ratio:1e-12,residual_relative:1e-8,orthogonality:1e-9});
+const policy=Object.freeze({max_free_dofs:120,max_sweeps:100,offdiag_relative:1e-15,min_mass_pivot:1e-12,min_eigen_ratio:1e-12,residual_relative:1e-8,orthogonality:1e-9});
 const zeros=n=>Array(n).fill(0),mat=n=>Array.from({length:n},()=>zeros(n)),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mul=(M,q)=>M.map(r=>dot(r,q)),norm=a=>Math.hypot(...a),transpose=M=>M[0].map((_,i)=>M.map(r=>r[i]));
 function lower(L,b){let q=zeros(b.length);for(let i=0;i<q.length;i++){let s=b[i];for(let j=0;j<i;j++)s-=L[i][j]*q[j];q[i]=s/L[i][i]}return q}
 function upper(L,b){let q=zeros(b.length);for(let i=q.length-1;i>=0;i--){let s=b[i];for(let j=i+1;j<q.length;j++)s-=L[j][i]*q[j];q[i]=s/L[i][i]}return q}

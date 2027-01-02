@@ -7,7 +7,7 @@
     "mass_rotation_energy_relative_error": 2.2689999037950663e-16,
     "assembly_mass_relative_error": 2.8964799419520006e-16,
     "base_acceleration_force_relative_error": 1.4482399709760003e-16,
-    "modal_residual_relative_error": 4.969455313440776e-10,
+    "modal_residual_relative_error": 1.4987037020767454e-10,
     "mass_orthogonality_error": 1.454392162258955e-14,
     "cantilever_first_four_relative_error": 0.00007995889843392687,
     "axis_invariance_relative_error": 1.0284851213429624e-11,
@@ -33,7 +33,7 @@
       "subdivisions": 2,
       "frequency_Hz": [
         3.66282017605617,
-        5.180009969501124,
+        5.180009969501092,
         23.138106436150547,
         32.72222392963694
       ],
@@ -48,9 +48,9 @@
       "subdivisions": 4,
       "frequency_Hz": [
         3.661170033454811,
-        5.177676315507885,
+        5.177676315507318,
         22.970144336169923,
-        32.484689649877865
+        32.48468964987766
       ],
       "analytical_Hz": [
         3.6610502875753457,
